@@ -66,31 +66,33 @@ export function Sidebar({ user, isOpen, onClose }: SidebarProps) {
           },
           {
             title: "Health Guidance",
-            href: "#guidance",
+            href: "/patient/guidance",
             icon: Brain,
-            badge: "Phase 2",
-            isPlaceholder: true,
+            badge: "Active",
           },
           {
             title: "Medical Records",
-            href: "#records",
+            href: "/patient/medical-records",
             icon: FileText,
-            badge: "Phase 3",
-            isPlaceholder: true,
+            badge: "Active",
           },
           {
             title: "Find Doctors",
-            href: "#discovery",
+            href: "/patient/doctors",
             icon: Search,
-            badge: "Phase 4",
-            isPlaceholder: true,
+            badge: "Active",
           },
           {
-            title: "AI Memory & Privacy",
-            href: "#privacy",
+            title: "Find Hospitals",
+            href: "/patient/hospitals",
+            icon: Building2,
+            badge: "Active",
+          },
+          {
+            title: "AI Privacy & Memory",
+            href: "/patient/privacy",
             icon: Lock,
-            badge: "Phase 5",
-            isPlaceholder: true,
+            badge: "Active",
           },
           {
             title: "My Profile",
@@ -122,8 +124,13 @@ export function Sidebar({ user, isOpen, onClose }: SidebarProps) {
           },
           {
             title: "Doctor Profile",
-            href: "/profile",
+            href: "/doctor/profile",
             icon: User,
+          },
+          {
+            title: "Account Settings",
+            href: "/profile",
+            icon: ShieldCheck,
           },
         ];
 
@@ -150,8 +157,13 @@ export function Sidebar({ user, isOpen, onClose }: SidebarProps) {
           },
           {
             title: "Hospital Profile",
-            href: "/profile",
+            href: "/hospital/profile",
             icon: User,
+          },
+          {
+            title: "Account Settings",
+            href: "/profile",
+            icon: ShieldCheck,
           },
         ];
 
@@ -160,6 +172,11 @@ export function Sidebar({ user, isOpen, onClose }: SidebarProps) {
           {
             title: "Admin Dashboard",
             href: "/admin",
+            icon: ShieldCheck,
+          },
+          {
+            title: "Provider Verifications",
+            href: "/admin#verifications",
             icon: ShieldCheck,
           },
           {

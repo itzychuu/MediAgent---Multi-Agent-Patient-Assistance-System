@@ -61,12 +61,28 @@ export function NewAssessmentWizard() {
     setError(null);
     setConfigError(null);
 
+    const trimmedDescription = description.trim();
+    if (trimmedDescription.length > 2000) {
+      setError("Description cannot exceed 2000 characters.");
+      return;
+    }
+
+    let parsedAge: number | undefined = undefined;
+    if (patientAge.trim() !== "") {
+      const n = Number(patientAge);
+      if (!Number.isFinite(n) || !Number.isInteger(n) || n < 0 || n > 125) {
+        setError("Please enter a valid age between 0 and 125, or leave it blank.");
+        return;
+      }
+      parsedAge = n;
+    }
+
     const inputData: InitialSymptomInput = {
       primarySymptoms: selectedSymptoms,
-      description: description.trim(),
+      description: trimmedDescription,
       progression,
       bodyLocation: bodyLocation.trim() || undefined,
-      patientAge: patientAge ? parseInt(patientAge, 10) : undefined,
+      patientAge: parsedAge,
       patientGender: patientGender.trim() || undefined,
     };
 
@@ -269,6 +285,7 @@ export function NewAssessmentWizard() {
             </label>
             <textarea
               rows={4}
+              maxLength={2000}
               placeholder="e.g., Started feeling a dull ache behind my right eye two days ago after working on the laptop. Worsened this morning with nausea..."
               value={description}
               onChange={(e) => setDescription(e.target.value)}
@@ -288,18 +305,22 @@ export function NewAssessmentWizard() {
               <Input
                 label="Approximate Age"
                 type="number"
+                min={0}
+                max={125}
                 placeholder="e.g. 32"
                 value={patientAge}
                 onChange={(e) => setPatientAge(e.target.value)}
               />
               <Input
                 label="Biological Sex"
+                maxLength={50}
                 placeholder="e.g. Male / Female"
                 value={patientGender}
                 onChange={(e) => setPatientGender(e.target.value)}
               />
               <Input
                 label="Specific Body Location"
+                maxLength={100}
                 placeholder="e.g. Lower right abdomen"
                 value={bodyLocation}
                 onChange={(e) => setBodyLocation(e.target.value)}

@@ -118,6 +118,11 @@ export function SymptomCatalogPicker({
 
       {/* Catalog Grid */}
       <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-2.5 max-h-72 overflow-y-auto pr-1">
+        {filteredCatalog.length === 0 && (
+          <div className="col-span-full rounded-xl border border-dashed border-slate-800 p-6 text-center text-xs text-slate-400">
+            No symptoms matched your search. Try another term or switch the category filter to All Symptoms.
+          </div>
+        )}
         {filteredCatalog.map((item) => {
           const active = isSelected(item.id);
           return (
@@ -127,7 +132,7 @@ export function SymptomCatalogPicker({
               className={`flex items-start justify-between p-3 rounded-xl border text-left cursor-pointer transition-all select-none ${
                 active
                   ? "bg-teal-500/15 border-teal-500/50 text-white shadow-sm"
-                  : "bg-slate-900/60 border-slate-800 text-slate-300 hover:border-slate-700 hover:bg-slate-850/80"
+                  : "bg-slate-900/60 border-slate-800 text-slate-300 hover:border-slate-700 hover:bg-slate-800/60"
               }`}
             >
               <div className="space-y-1 pr-2">

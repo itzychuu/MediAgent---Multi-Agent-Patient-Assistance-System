@@ -132,7 +132,7 @@ export function AdminUserTable({
               filteredUsers.map((u) => (
                 <tr
                   key={u.id}
-                  className="hover:bg-slate-850/40 transition-colors"
+                  className="hover:bg-slate-800/40 transition-colors"
                 >
                   <td className="px-4 py-3">
                     <div className="font-semibold text-slate-100">

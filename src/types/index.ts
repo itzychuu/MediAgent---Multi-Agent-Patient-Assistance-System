@@ -29,4 +29,8 @@ export interface ApiResponse<T = unknown> {
 }
 
 export * from "./assessment";
+export * from "./guidance";
+export * from "./medical-records";
+export * from "./privacy";
+export * from "./discovery";
 

@@ -189,9 +189,12 @@ export function FollowUpForm({ assessmentId, questions }: FollowUpFormProps) {
               </div>
             )}
 
-            {q.type === "text" && (
+            {(q.type === "text" ||
+              ((q.type === "single_choice" || q.type === "multiple_choice") &&
+                (!q.options || q.options.length === 0))) && (
               <textarea
                 rows={2}
+                maxLength={2000}
                 placeholder="Type your answer here..."
                 value={(answers[q.id] as string) || ""}
                 disabled={isPending}

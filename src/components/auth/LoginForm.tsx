@@ -116,7 +116,13 @@ export default function LoginForm() {
         err instanceof Error
           ? err.message
           : "An unexpected error occurred during sign-in. Please try again.";
-      setError(message);
+      if (message.toLowerCase().includes("failed to fetch")) {
+        setError(
+          "Unable to reach Supabase authentication service. Verify that NEXT_PUBLIC_SUPABASE_URL in .env.local matches your Supabase project URL, check your internet connection, and restart the dev server."
+        );
+      } else {
+        setError(message);
+      }
       setLoading(false);
     }
   };

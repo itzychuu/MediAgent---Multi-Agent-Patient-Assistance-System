@@ -1,15 +1,18 @@
 import React from "react";
 import Link from "next/link";
 import {
-  Users,
-  Calendar,
-  Clock,
+  Building2,
   ShieldCheck,
   FileCheck2,
   User,
   Activity,
+  AlertTriangle,
 } from "lucide-react";
 import { requireRole } from "@/lib/auth/authorization";
+import { getSharedWithMeRecordsAction } from "@/lib/medical-records/records-actions";
+import { getDoctorHospitalAssociationsAction } from "@/lib/medical-records/hospital-actions";
+import { AffiliationBadge } from "@/components/discovery/VerificationBadge";
+import { SharedRecordsPanel } from "@/components/medical-records/SharedRecordsPanel";
 import { Card, CardHeader, CardTitle, CardContent } from "@/components/ui/Card";
 import { RoleBadge, StatusBadge } from "@/components/ui/Badge";
 import { Button } from "@/components/ui/Button";
@@ -18,6 +21,18 @@ export const dynamic = "force-dynamic";
 
 export default async function DoctorDashboardPage() {
   const user = await requireRole(["doctor"]);
+
+  const [sharesRes, assocRes] = await Promise.all([
+    getSharedWithMeRecordsAction(),
+    getDoctorHospitalAssociationsAction(),
+  ]);
+
+  const shares = sharesRes.data ?? [];
+  const associations = assocRes.data ?? [];
+  const configError =
+    (!sharesRes.success && sharesRes.error) ||
+    (!assocRes.success && assocRes.error) ||
+    null;
 
   return (
     <div className="space-y-8">
@@ -35,33 +50,40 @@ export default async function DoctorDashboardPage() {
             Welcome, Dr. {user.full_name}
           </h1>
           <p className="text-sm text-slate-400 mt-1">
-            Clinical management console, patient consultation queue, and AI assessment summaries.
+            Review patient-consented medical records and view your hospital affiliations.
           </p>
         </div>
 
-        <Link href="/profile">
+        <Link href="/doctor/profile">
           <Button variant="outline" size="sm" className="w-full sm:w-auto">
             <User className="h-4 w-4 mr-2 text-indigo-400" />
-            Doctor Credentials
+            Manage Doctor Profile
           </Button>
         </Link>
       </div>
 
-      {/* Verification and Metrics Cards */}
+      {configError && (
+        <div className="rounded-2xl border border-amber-500/40 bg-amber-500/10 p-4 flex items-start gap-3 text-xs text-amber-200">
+          <AlertTriangle className="h-5 w-5 shrink-0 text-amber-400 mt-0.5" />
+          <p className="leading-relaxed">{configError}</p>
+        </div>
+      )}
+
+      {/* Metrics Cards */}
       <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
         <Card className="border-indigo-500/20 bg-indigo-500/5">
           <CardHeader>
             <div className="flex items-center justify-between">
               <span className="text-xs font-semibold uppercase tracking-wider text-indigo-400">
-                License & Credentials
+                Access Boundary
               </span>
               <ShieldCheck className="h-5 w-5 text-indigo-400" />
             </div>
-            <CardTitle className="text-xl">Clinical License</CardTitle>
+            <CardTitle className="text-xl">Consent-Only</CardTitle>
           </CardHeader>
           <CardContent className="text-xs text-slate-300 space-y-2">
             <p>
-              Your doctor profile has been verified by the hospital administration. You are authorized to review patient AI summaries.
+              You can only view patient records explicitly shared with your account. Unshared records remain private.
             </p>
             <div className="pt-2 border-t border-indigo-500/20 text-slate-400">
               Provider ID: <span className="font-mono text-slate-200">{user.id.slice(0, 8)}...</span>
@@ -73,19 +95,16 @@ export default async function DoctorDashboardPage() {
           <CardHeader>
             <div className="flex items-center justify-between">
               <span className="text-xs font-semibold uppercase tracking-wider text-teal-400">
-                Active Consultations
+                Shared Records
               </span>
-              <Activity className="h-5 w-5 text-teal-400" />
+              <FileCheck2 className="h-5 w-5 text-teal-400" />
             </div>
-            <CardTitle className="text-xl">0 Scheduled</CardTitle>
+            <CardTitle className="text-xl">
+              {shares.filter((s) => s.share_status === "approved").length} Active
+            </CardTitle>
           </CardHeader>
-          <CardContent className="text-xs text-slate-300 space-y-2">
-            <p>
-              Patient consultation pipelines and booking integrations will activate in Phase 4.
-            </p>
-            <div className="pt-2 border-t border-slate-800 text-slate-400">
-              Queue Status: <span className="text-emerald-400">Ready</span>
-            </div>
+          <CardContent className="text-xs text-slate-300">
+            {shares.filter((s) => s.share_status === "pending").length} pending patient approval.
           </CardContent>
         </Card>
 
@@ -93,66 +112,70 @@ export default async function DoctorDashboardPage() {
           <CardHeader>
             <div className="flex items-center justify-between">
               <span className="text-xs font-semibold uppercase tracking-wider text-emerald-400">
-                AI Triage Summaries
+                Hospital Affiliations
               </span>
-              <FileCheck2 className="h-5 w-5 text-emerald-400" />
+              <Activity className="h-5 w-5 text-emerald-400" />
             </div>
-            <CardTitle className="text-xl">Review Queue</CardTitle>
+            <CardTitle className="text-xl">{associations.length}</CardTitle>
           </CardHeader>
-          <CardContent className="text-xs text-slate-300 space-y-2">
-            <p>
-              Patient-consented pre-consultation reports generated by the assessment agent.
-            </p>
-            <div className="pt-2 border-t border-slate-800 text-slate-400">
-              Integration: <span className="text-indigo-400">Phase 2 Pipeline</span>
-            </div>
+          <CardContent className="text-xs text-slate-300">
+            Verified links managed by authorized hospital administrators.
           </CardContent>
         </Card>
       </div>
 
-      {/* Clinical Care Workflow Sections */}
+      {/* Live Shared Records & Affiliations */}
       <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
         <Card>
           <CardHeader>
             <div className="flex items-center gap-2">
-              <Users className="h-5 w-5 text-indigo-400" />
-              <CardTitle>Recent Patient Intake Summaries</CardTitle>
+              <FileCheck2 className="h-5 w-5 text-indigo-400" />
+              <CardTitle>Patient-Shared Medical Records</CardTitle>
             </div>
           </CardHeader>
           <CardContent>
-            <div className="rounded-xl border border-dashed border-slate-800 p-8 text-center space-y-3">
-              <div className="mx-auto flex h-10 w-10 items-center justify-center rounded-full bg-slate-900 text-slate-500">
-                <Clock className="h-5 w-5" />
-              </div>
-              <h4 className="text-sm font-semibold text-slate-300">
-                No active consultation requests
-              </h4>
-              <p className="text-xs text-slate-500 max-w-sm mx-auto">
-                When patients share their pre-consultation AI assessment with your clinic, their encrypted case files will appear here.
-              </p>
-            </div>
+            <SharedRecordsPanel initialShares={shares} />
           </CardContent>
         </Card>
 
         <Card>
           <CardHeader>
             <div className="flex items-center gap-2">
-              <Calendar className="h-5 w-5 text-teal-400" />
-              <CardTitle>Clinical Schedule & Availability</CardTitle>
+              <Building2 className="h-5 w-5 text-teal-400" />
+              <CardTitle>Hospital Affiliations</CardTitle>
             </div>
           </CardHeader>
           <CardContent>
-            <div className="rounded-xl border border-dashed border-slate-800 p-8 text-center space-y-3">
-              <div className="mx-auto flex h-10 w-10 items-center justify-center rounded-full bg-slate-900 text-slate-500">
-                <Calendar className="h-5 w-5" />
+            {associations.length === 0 ? (
+              <div className="rounded-xl border border-dashed border-slate-800 p-8 text-center space-y-2">
+                <h4 className="text-sm font-semibold text-slate-300">
+                  No hospital affiliations yet
+                </h4>
+                <p className="text-xs text-slate-500 max-w-sm mx-auto">
+                  Authorized hospital administrators can associate your account with their facility and department.
+                </p>
               </div>
-              <h4 className="text-sm font-semibold text-slate-300">
-                Shift and Consultation Hours
-              </h4>
-              <p className="text-xs text-slate-500 max-w-sm mx-auto">
-                Hospital appointment slot mapping and teleconsultation schedules will be configured in Phase 4.
-              </p>
-            </div>
+            ) : (
+              <div className="space-y-2">
+                {associations.map((a) => (
+                  <div
+                    key={a.id}
+                    className="rounded-xl border border-slate-800 bg-slate-950/60 p-4 text-xs"
+                  >
+                    <div className="flex items-center justify-between gap-2">
+                      <span className="font-semibold text-slate-100">
+                        {a.hospital_name || "Hospital"}
+                      </span>
+                      <AffiliationBadge status={a.status} />
+                    </div>
+                    <div className="text-slate-400 mt-1">
+                      {a.department || "General"}
+                      {a.affiliation_title ? ` • ${a.affiliation_title}` : ""}
+                    </div>
+                  </div>
+                ))}
+              </div>
+            )}
           </CardContent>
         </Card>
       </div>

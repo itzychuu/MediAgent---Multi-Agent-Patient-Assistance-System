@@ -6,7 +6,7 @@ import {
   AssessmentStatus,
   UrgencyLevel,
 } from "@/types/assessment";
-import { callLLMProvider } from "./llm-provider";
+import { callLLMProvider, AIExecutionError } from "./llm-provider";
 import {
   aiAssessmentResponseSchema,
   ValidatedAIAssessmentResponse,
@@ -208,6 +208,28 @@ function formatAgentOutput(
       ? "emergency_escalated"
       : "completed";
 
+  // Normalize choice questions missing options to text so patients are never blocked
+  const normalizedQuestions: FollowUpQuestion[] = (
+    validated.follow_up_questions || []
+  ).map((q) => {
+    if (
+      (q.type === "single_choice" || q.type === "multiple_choice") &&
+      (!q.options || q.options.length === 0)
+    ) {
+      return { ...q, type: "text", options: undefined };
+    }
+    return q;
+  });
+
+  if (status === "requires_follow_up" && normalizedQuestions.length === 0) {
+    throw new AIExecutionError(
+      "The AI agent requested follow-up clarification without providing any questions. Please retry your assessment."
+    );
+  }
+
+  const urgencyLevel: UrgencyLevel =
+    status === "emergency_escalated" ? "emergency" : validated.urgency_level;
+
   let result: AssessmentResult | undefined = undefined;
 
   if (status === "completed" || status === "emergency_escalated") {
@@ -223,16 +245,16 @@ function formatAgentOutput(
       uncertainty: validated.uncertainty,
       nextSteps: validated.next_steps,
       redFlags: validated.red_flags,
-      urgencyLevel: validated.urgency_level,
+      urgencyLevel,
       disclaimer: validated.disclaimer,
     };
   }
 
   return {
     status,
-    followUpQuestions: validated.follow_up_questions || [],
+    followUpQuestions: normalizedQuestions,
     result,
-    urgencyLevel: validated.urgency_level,
+    urgencyLevel,
     redFlags: validated.red_flags,
   };
 }

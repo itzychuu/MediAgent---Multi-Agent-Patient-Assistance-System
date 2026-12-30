@@ -106,13 +106,28 @@ export default async function AssessmentHubPage() {
         <div className="rounded-2xl border border-slate-800 bg-slate-900/60 p-5 space-y-2">
           <div className="flex items-center gap-2 text-emerald-400 text-xs font-bold uppercase tracking-wider">
             <ShieldCheck className="h-4 w-4" />
-            <span>Deterministic Red-Flag Gate</span>
+            <span>Configured Red-Flag Screening</span>
           </div>
           <p className="text-xs text-slate-300 leading-relaxed">
-            Immediate emergency escalation checks for stroke, acute coronary syndrome, and respiratory compromise.
+            Checks selected warning patterns (e.g. cardiac, stroke FAST, severe dyspnea) for escalation. Cannot detect every medical emergency.
           </p>
         </div>
       </div>
+
+      {/* Database / Retrieval Error Banner */}
+      {!historyRes.success && (
+        <div className="rounded-2xl border border-rose-500/40 bg-rose-500/10 p-5 flex items-start gap-3 text-xs text-rose-200">
+          <AlertTriangle className="h-5 w-5 shrink-0 text-rose-400 mt-0.5" />
+          <div className="space-y-1">
+            <p className="font-semibold text-white">
+              Unable to load assessment history
+            </p>
+            <p className="leading-relaxed text-rose-200/90">
+              {historyRes.error || "A database error occurred while retrieving your assessments."}
+            </p>
+          </div>
+        </div>
+      )}
 
       {/* Past Assessments History Section */}
       <div className="space-y-4">

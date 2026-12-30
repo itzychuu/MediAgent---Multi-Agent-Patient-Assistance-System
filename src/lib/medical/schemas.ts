@@ -1,5 +1,18 @@
 import { z } from "zod";
 
+export const uuidSchema = z.string().uuid("Invalid assessment ID format.");
+
+export const followUpAnswersSchema = z.record(
+  z.string().min(1).max(100),
+  z.union([
+    z.string().max(2000),
+    z.array(z.string().max(500)).max(20),
+  ])
+);
+
+const lowerCaseString = (val: unknown) =>
+  typeof val === "string" ? val.trim().toLowerCase() : val;
+
 export const selectedSymptomSchema = z.object({
   id: z.string().min(1),
   name: z.string().min(1),
@@ -37,7 +50,7 @@ export const followUpQuestionSchema = z.object({
 
 export const possibleConditionSchema = z.object({
   condition: z.string().min(1),
-  probability: z.enum(["low", "moderate", "high"]),
+  probability: z.preprocess(lowerCaseString, z.enum(["low", "moderate", "high"])),
   explanation: z.string().min(1),
   matched_symptoms: z.array(z.string()).optional(),
   matchedSymptoms: z.array(z.string()).optional(),
@@ -52,7 +65,10 @@ export const aiAssessmentResponseSchema = z.object({
   uncertainty: z.string().min(1),
   next_steps: z.array(z.string()).default([]),
   red_flags: z.array(z.string()).default([]),
-  urgency_level: z.enum(["routine", "prompt", "urgent", "emergency"]),
+  urgency_level: z.preprocess(
+    lowerCaseString,
+    z.enum(["routine", "prompt", "urgent", "emergency"])
+  ),
   disclaimer: z.string().min(1),
 });
 

@@ -37,15 +37,20 @@ export function ConfigAlert({ message }: { message: string }) {
           </li>
           <li>
             Open your project file:{" "}
-            <code className="text-teal-300 font-mono">mediagent/.env.local</code>
+            <code className="text-teal-300 font-mono">.env.local</code>
           </li>
           <li>
-            Add the variable:{" "}
+            Add{" "}
             <code className="text-teal-300 font-mono">
-              LLM_API_KEY=your-api-key-here
-            </code>
+              OPENROUTER_API_KEY=your-api-key-here
+            </code>{" "}
+            (or{" "}
+            <code className="text-teal-300 font-mono">LLM_API_KEY</code>,{" "}
+            <code className="text-teal-300 font-mono">GEMINI_API_KEY</code>,{" "}
+            <code className="text-teal-300 font-mono">GROQ_API_KEY</code>, or{" "}
+            <code className="text-teal-300 font-mono">OPENAI_API_KEY</code>).
           </li>
-          <li>Save the file and refresh this page.</li>
+          <li>Save the file, restart the dev server, and refresh this page.</li>
         </ol>
       </div>
     </div>

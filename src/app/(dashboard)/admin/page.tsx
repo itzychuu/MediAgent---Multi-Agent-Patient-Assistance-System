@@ -14,6 +14,8 @@ import { createClient } from "@/lib/supabase/server";
 import { Card } from "@/components/ui/Card";
 import { RoleBadge, StatusBadge } from "@/components/ui/Badge";
 import { AdminUserTable } from "@/components/dashboard/AdminUserTable";
+import { AdminVerificationPanel } from "@/components/discovery/AdminVerificationPanel";
+import { getAdminVerificationQueueAction } from "@/lib/discovery/discovery-actions";
 import { UserProfile } from "@/types";
 
 export const dynamic = "force-dynamic";
@@ -23,10 +25,13 @@ export default async function AdminDashboardPage() {
   const supabase = await createClient();
 
   // Fetch all profiles using Supabase (allowed by RLS is_admin() policy)
-  const { data: profiles, error: queryError } = await supabase
-    .from("profiles")
-    .select("*")
-    .order("created_at", { ascending: false });
+  const [{ data: profiles, error: queryError }, verificationRes] = await Promise.all([
+    supabase
+      .from("profiles")
+      .select("*")
+      .order("created_at", { ascending: false }),
+    getAdminVerificationQueueAction(),
+  ]);
 
   const isMigrationMissing =
     queryError?.code === "PGRST205" ||
@@ -137,6 +142,25 @@ export default async function AdminDashboardPage() {
           </p>
         </div>
       )}
+
+      {/* Provider Verification Queue (Phase 6) */}
+      <div id="verifications" className="space-y-4">
+        <div>
+          <h2 className="text-lg font-bold text-white tracking-tight">
+            Doctor &amp; Hospital Verification Queue
+          </h2>
+          <p className="text-xs text-slate-400">
+            Review submitted professional registration references and update public verification statuses. Admins do not have blanket access to patient medical records.
+          </p>
+        </div>
+        {!verificationRes.success ? (
+          <div className="rounded-xl border border-amber-500/40 bg-amber-500/10 p-4 text-xs text-amber-200">
+            {verificationRes.error}
+          </div>
+        ) : (
+          <AdminVerificationPanel initialItems={verificationRes.data || []} />
+        )}
+      </div>
 
       {/* User Management Section */}
       <div id="users" className="space-y-4">

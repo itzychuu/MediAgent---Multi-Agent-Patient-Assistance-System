@@ -129,6 +129,25 @@ export default async function AssessmentDetailPage({
           assessmentId={assessment.id}
         />
       )}
+
+      {/* CASE 4: Fallback for incomplete, missing result, or abandoned states */}
+      {((assessment.status === "completed" && !assessment.result) ||
+        assessment.status === "in_progress" ||
+        assessment.status === "abandoned") && (
+        <div className="rounded-2xl border border-slate-800 bg-slate-900/60 p-6 md:p-8 space-y-4 text-center">
+          <h2 className="text-lg font-bold text-white">
+            Assessment details unavailable
+          </h2>
+          <p className="text-xs text-slate-400 max-w-md mx-auto leading-relaxed">
+            This assessment record does not contain a finalized evaluation result. You can start a new symptom assessment to receive structured guidance.
+          </p>
+          <Link href="/patient/assessment/new">
+            <Button variant="primary" size="sm">
+              Start New Assessment
+            </Button>
+          </Link>
+        </div>
+      )}
     </div>
   );
 }

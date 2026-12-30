@@ -25,6 +25,7 @@ export function AssessmentHistoryTable({
   const [assessments, setAssessments] =
     useState<DiseaseAssessment[]>(initialAssessments);
   const [isDeletingId, setIsDeletingId] = useState<string | null>(null);
+  const [deleteError, setDeleteError] = useState<string | null>(null);
 
   const handleDelete = async (id: string) => {
     if (
@@ -35,16 +36,18 @@ export function AssessmentHistoryTable({
       return;
     }
 
+    setDeleteError(null);
     try {
       setIsDeletingId(id);
       const res = await deleteAssessmentAction(id);
       if (res.success) {
         setAssessments((prev) => prev.filter((a) => a.id !== id));
       } else {
-        alert(res.error || "Failed to delete assessment.");
+        setDeleteError(res.error || "Failed to delete assessment.");
       }
     } catch (err) {
       console.error("Delete failed:", err);
+      setDeleteError("An unexpected error occurred while deleting the assessment.");
     } finally {
       setIsDeletingId(null);
     }
@@ -107,20 +110,36 @@ export function AssessmentHistoryTable({
   }
 
   return (
-    <div className="overflow-x-auto rounded-2xl border border-slate-800 bg-slate-900/60 backdrop-blur-sm">
-      <table className="w-full text-left text-xs text-slate-300">
-        <thead className="border-b border-slate-800 bg-slate-950/60 text-[11px] uppercase tracking-wider text-slate-400">
-          <tr>
-            <th className="px-4 py-3.5 font-semibold">Assessment Title / Symptoms</th>
-            <th className="px-4 py-3.5 font-semibold">Status</th>
-            <th className="px-4 py-3.5 font-semibold">Care Level</th>
-            <th className="px-4 py-3.5 font-semibold">Date</th>
-            <th className="px-4 py-3.5 font-semibold text-right">Actions</th>
-          </tr>
-        </thead>
-        <tbody className="divide-y divide-slate-800/80">
-          {assessments.map((item) => (
-            <tr key={item.id} className="hover:bg-slate-850/40 transition">
+    <div className="space-y-3">
+      {deleteError && (
+        <div className="flex items-center justify-between gap-2 rounded-xl border border-rose-500/30 bg-rose-500/10 px-4 py-3 text-xs text-rose-300">
+          <span className="flex items-center gap-2">
+            <AlertTriangle className="h-4 w-4 shrink-0 text-rose-400" />
+            {deleteError}
+          </span>
+          <button
+            type="button"
+            onClick={() => setDeleteError(null)}
+            className="text-rose-300 hover:text-white underline cursor-pointer"
+          >
+            Dismiss
+          </button>
+        </div>
+      )}
+      <div className="overflow-x-auto rounded-2xl border border-slate-800 bg-slate-900/60 backdrop-blur-sm">
+        <table className="w-full text-left text-xs text-slate-300">
+          <thead className="border-b border-slate-800 bg-slate-950/60 text-[11px] uppercase tracking-wider text-slate-400">
+            <tr>
+              <th className="px-4 py-3.5 font-semibold">Assessment Title / Symptoms</th>
+              <th className="px-4 py-3.5 font-semibold">Status</th>
+              <th className="px-4 py-3.5 font-semibold">Care Level</th>
+              <th className="px-4 py-3.5 font-semibold">Date</th>
+              <th className="px-4 py-3.5 font-semibold text-right">Actions</th>
+            </tr>
+          </thead>
+          <tbody className="divide-y divide-slate-800/80">
+            {assessments.map((item) => (
+              <tr key={item.id} className="hover:bg-slate-800/40 transition">
               <td className="px-4 py-3.5">
                 <div className="font-semibold text-slate-100 max-w-xs truncate">
                   {item.title}
@@ -158,8 +177,9 @@ export function AssessmentHistoryTable({
               </td>
             </tr>
           ))}
-        </tbody>
-      </table>
+          </tbody>
+        </table>
+      </div>
     </div>
   );
 }

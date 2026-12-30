@@ -11,6 +11,7 @@ import {
   Sparkles,
   FileText,
   RotateCcw,
+  Brain,
 } from "lucide-react";
 
 interface AssessmentResultViewProps {
@@ -227,12 +228,21 @@ export function AssessmentResultView({
           </Button>
         </Link>
 
-        <Link href="/patient/assessment/new">
-          <Button variant="primary" size="sm">
-            <RotateCcw className="h-4 w-4 mr-2" />
-            Start New Assessment
-          </Button>
-        </Link>
+        <div className="flex flex-wrap items-center gap-2.5">
+          <Link href={`/patient/guidance?assessmentId=${assessmentId}`}>
+            <Button variant="outline" size="sm">
+              <Brain className="h-4 w-4 mr-2 text-indigo-400" />
+              Ask Health Guidance
+            </Button>
+          </Link>
+
+          <Link href="/patient/assessment/new">
+            <Button variant="primary" size="sm">
+              <RotateCcw className="h-4 w-4 mr-2" />
+              Start New Assessment
+            </Button>
+          </Link>
+        </div>
       </div>
     </div>
   );
