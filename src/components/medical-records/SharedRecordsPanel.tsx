@@ -41,14 +41,14 @@ export function SharedRecordsPanel({ initialShares }: SharedRecordsPanelProps) {
 
   if (shares.length === 0) {
     return (
-      <div className="rounded-xl border border-dashed border-slate-800 p-8 text-center space-y-2">
-        <div className="mx-auto flex h-10 w-10 items-center justify-center rounded-full bg-slate-900 text-slate-500">
+      <div className="rounded-xl border border-dashed border-[#9bfeff] p-8 text-center space-y-2">
+        <div className="mx-auto flex h-10 w-10 items-center justify-center rounded-full bg-white text-[var(--ink-secondary)]">
           <Clock className="h-5 w-5" />
         </div>
-        <h4 className="text-sm font-semibold text-slate-300">
+        <h4 className="text-sm font-semibold text-[var(--ink)]">
           No shared patient records
         </h4>
-        <p className="text-xs text-slate-500 max-w-sm mx-auto">
+        <p className="text-xs text-[var(--ink-secondary)] max-w-sm mx-auto">
           Records only appear here when a patient explicitly approves sharing them with your account.
         </p>
       </div>
@@ -58,7 +58,7 @@ export function SharedRecordsPanel({ initialShares }: SharedRecordsPanelProps) {
   return (
     <div className="space-y-3">
       {error && (
-        <div className="flex items-center gap-2 rounded-lg border border-rose-500/30 bg-rose-500/10 p-3 text-xs text-rose-300">
+        <div className="flex items-center gap-2 rounded-lg border border-[var(--ink)]/60 bg-[#9bfeff]/25 p-3 text-xs text-[var(--ink)]">
           <AlertCircle className="h-4 w-4 shrink-0" />
           <span>{error}</span>
         </div>
@@ -67,12 +67,12 @@ export function SharedRecordsPanel({ initialShares }: SharedRecordsPanelProps) {
       {shares.map((s) => (
         <div
           key={s.share_id}
-          className="rounded-xl border border-slate-800 bg-slate-950/60 p-4 flex flex-col sm:flex-row sm:items-center justify-between gap-3 text-xs"
+          className="rounded-xl border border-[#9bfeff] bg-[#ffffff] p-4 flex flex-col sm:flex-row sm:items-center justify-between gap-3 text-xs"
         >
           <div className="space-y-1 min-w-0">
             <div className="flex flex-wrap items-center gap-2">
-              <FileText className="h-4 w-4 text-teal-400 shrink-0" />
-              <span className="font-semibold text-slate-100 truncate">
+              <FileText className="h-4 w-4 text-[var(--ink-secondary)] shrink-0" />
+              <span className="font-semibold text-[var(--ink)] truncate">
                 {s.record_title}
               </span>
               <Badge
@@ -82,7 +82,7 @@ export function SharedRecordsPanel({ initialShares }: SharedRecordsPanelProps) {
                 {s.share_status}
               </Badge>
             </div>
-            <div className="text-slate-400">
+            <div className="text-[var(--ink-secondary)]">
               Patient: {s.patient_name || "Patient"}
               {s.share_status === "approved" && (
                 <>
@@ -100,7 +100,7 @@ export function SharedRecordsPanel({ initialShares }: SharedRecordsPanelProps) {
             {s.share_status === "approved" && (
               <Link href={`/patient/medical-records/${s.record_id}`}>
                 <Button variant="outline" size="sm" className="h-7 px-2.5">
-                  <Eye className="h-3.5 w-3.5 text-teal-400" />
+                  <Eye className="h-3.5 w-3.5 text-[var(--ink-secondary)]" />
                   <span>View</span>
                 </Button>
               </Link>
@@ -108,7 +108,7 @@ export function SharedRecordsPanel({ initialShares }: SharedRecordsPanelProps) {
             <Button
               variant="ghost"
               size="sm"
-              className="h-7 px-2.5 text-rose-300 hover:bg-rose-500/10"
+              className="h-7 px-2.5 text-[var(--ink)] hover:bg-[#9bfeff]/25"
               disabled={busyId === s.share_id}
               onClick={() => handleReject(s.share_id)}
             >

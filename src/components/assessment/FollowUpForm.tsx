@@ -83,8 +83,8 @@ export function FollowUpForm({ assessmentId, questions }: FollowUpFormProps) {
       {configError && <ConfigAlert message={configError} />}
 
       {error && (
-        <div className="flex items-center gap-2.5 rounded-xl border border-rose-500/30 bg-rose-500/10 p-4 text-xs text-rose-300">
-          <AlertCircle className="h-4 w-4 shrink-0 text-rose-400" />
+        <div className="flex items-center gap-2.5 rounded-xl border border-[var(--ink)]/60 bg-[#9bfeff]/25 p-4 text-xs text-[var(--ink)]">
+          <AlertCircle className="h-4 w-4 shrink-0 text-[var(--ink)]" />
           <span>{error}</span>
         </div>
       )}
@@ -93,18 +93,18 @@ export function FollowUpForm({ assessmentId, questions }: FollowUpFormProps) {
         {questions.map((q, idx) => (
           <div
             key={q.id}
-            className="rounded-2xl border border-slate-800 bg-slate-900/60 p-5 md:p-6 backdrop-blur-sm space-y-4"
+            className="rounded-2xl border border-[#9bfeff] bg-white/90 p-5 md:p-6 backdrop-blur-sm space-y-4"
           >
             <div className="flex items-start gap-3">
-              <span className="flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-teal-500/15 border border-teal-500/30 text-xs font-bold text-teal-400">
+              <span className="flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-[#9bfeff]/25 border border-[#9bfeff] text-xs font-bold text-[var(--ink-secondary)]">
                 {idx + 1}
               </span>
               <div>
-                <h4 className="text-sm font-semibold text-white leading-relaxed">
+                <h4 className="text-sm font-semibold text-[var(--ink)] leading-relaxed">
                   {q.question}
                 </h4>
                 {q.required && (
-                  <span className="text-[10px] text-amber-400 font-semibold uppercase tracking-wider block mt-0.5">
+                  <span className="text-[10px] text-[var(--ink)] font-semibold uppercase tracking-wider block mt-0.5">
                     Required for safe evaluation
                   </span>
                 )}
@@ -124,8 +124,8 @@ export function FollowUpForm({ assessmentId, questions }: FollowUpFormProps) {
                       onClick={() => handleSingleChoice(q.id, opt)}
                       className={`px-4 py-2 rounded-xl border text-xs font-semibold transition cursor-pointer ${
                         selected
-                          ? "bg-teal-500 text-slate-950 border-teal-400 shadow-sm"
-                          : "border-slate-800 bg-slate-950/60 text-slate-300 hover:border-slate-700 hover:text-white"
+                          ? "bg-[#9bfeff] text-[var(--ink)] border-[#9bfeff] shadow-sm"
+                          : "border-[#9bfeff] bg-[#ffffff] text-[var(--ink)] hover:border-[#9bfeff] hover:text-[var(--ink)]"
                       }`}
                     >
                       {opt}
@@ -147,12 +147,12 @@ export function FollowUpForm({ assessmentId, questions }: FollowUpFormProps) {
                       onClick={() => handleSingleChoice(q.id, opt)}
                       className={`p-3 rounded-xl border text-xs font-semibold text-left transition cursor-pointer flex items-center justify-between ${
                         selected
-                          ? "bg-teal-500/15 border-teal-500 text-teal-200 shadow-sm"
-                          : "border-slate-800 bg-slate-950/60 text-slate-300 hover:border-slate-700 hover:text-white"
+                          ? "bg-[#9bfeff]/25 border-[#9bfeff] text-[var(--ink-secondary)] shadow-sm"
+                          : "border-[#9bfeff] bg-[#ffffff] text-[var(--ink)] hover:border-[#9bfeff] hover:text-[var(--ink)]"
                       }`}
                     >
                       <span>{opt}</span>
-                      {selected && <CheckCircle2 className="h-4 w-4 text-teal-400 shrink-0" />}
+                      {selected && <CheckCircle2 className="h-4 w-4 text-[var(--ink-secondary)] shrink-0" />}
                     </button>
                   );
                 })}
@@ -161,7 +161,7 @@ export function FollowUpForm({ assessmentId, questions }: FollowUpFormProps) {
 
             {q.type === "multiple_choice" && q.options && (
               <div className="space-y-2 pt-1">
-                <p className="text-[11px] text-slate-400">Select all that apply:</p>
+                <p className="text-[11px] text-[var(--ink-secondary)]">Select all that apply:</p>
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-2">
                   {q.options.map((opt) => {
                     const currentArr = Array.isArray(answers[q.id])
@@ -176,12 +176,12 @@ export function FollowUpForm({ assessmentId, questions }: FollowUpFormProps) {
                         onClick={() => handleMultipleChoice(q.id, opt)}
                         className={`p-3 rounded-xl border text-xs font-semibold text-left transition cursor-pointer flex items-center justify-between ${
                           selected
-                            ? "bg-teal-500/15 border-teal-500 text-teal-200 shadow-sm"
-                            : "border-slate-800 bg-slate-950/60 text-slate-300 hover:border-slate-700 hover:text-white"
+                            ? "bg-[#9bfeff]/25 border-[#9bfeff] text-[var(--ink-secondary)] shadow-sm"
+                            : "border-[#9bfeff] bg-[#ffffff] text-[var(--ink)] hover:border-[#9bfeff] hover:text-[var(--ink)]"
                         }`}
                       >
                         <span>{opt}</span>
-                        {selected && <CheckCircle2 className="h-4 w-4 text-teal-400 shrink-0" />}
+                        {selected && <CheckCircle2 className="h-4 w-4 text-[var(--ink-secondary)] shrink-0" />}
                       </button>
                     );
                   })}
@@ -199,7 +199,7 @@ export function FollowUpForm({ assessmentId, questions }: FollowUpFormProps) {
                 value={(answers[q.id] as string) || ""}
                 disabled={isPending}
                 onChange={(e) => handleTextChange(q.id, e.target.value)}
-                className="w-full rounded-xl border border-slate-800 bg-slate-950/80 p-3 text-xs text-slate-100 placeholder:text-slate-500 focus:outline-none focus:ring-2 focus:ring-teal-500"
+                className="w-full rounded-xl border border-[#9bfeff] bg-[#ffffff] p-3 text-xs text-[var(--ink)] placeholder:text-[var(--ink-secondary)] focus:outline-none focus:ring-2 focus:ring-[var(--ink-secondary)]"
               />
             )}
           </div>
@@ -207,7 +207,7 @@ export function FollowUpForm({ assessmentId, questions }: FollowUpFormProps) {
       </div>
 
       <div className="pt-2 flex flex-col sm:flex-row items-center justify-between gap-4">
-        <p className="text-xs text-slate-400 text-center sm:text-left">
+        <p className="text-xs text-[var(--ink-secondary)] text-center sm:text-left">
           Your answers will be analyzed by the clinical assessment engine to formulate non-diagnostic condition insights.
         </p>
 
@@ -216,7 +216,7 @@ export function FollowUpForm({ assessmentId, questions }: FollowUpFormProps) {
           variant="primary"
           size="lg"
           isLoading={isPending}
-          className="w-full sm:w-auto shadow-lg shadow-teal-500/20"
+          className="w-full sm:w-auto shadow-lg shadow-[#9bfeff]/50"
         >
           <span>Complete Assessment</span>
           <ArrowRight className="h-4 w-4 ml-1.5" />

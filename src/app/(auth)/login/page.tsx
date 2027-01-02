@@ -8,15 +8,14 @@ export default async function LoginPage() {
 
   return (
     <div className="space-y-6">
-      <div className="space-y-2">
-        <h1 className="text-2xl font-bold tracking-tight text-white sm:text-3xl">
-          Welcome back
+      <div className="space-y-1">
+        <h1 className="text-2xl font-semibold tracking-tight text-[var(--ink)]">
+          Sign in
         </h1>
-        <p className="text-sm text-slate-400">
-          Enter your credentials to access your MediAgent portal.
+        <p className="text-sm text-[var(--ink-secondary)]">
+          Enter your email and password to continue.
         </p>
       </div>
-
       <LoginForm />
     </div>
   );

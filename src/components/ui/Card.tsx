@@ -8,7 +8,7 @@ interface CardProps extends React.HTMLAttributes<HTMLDivElement> {
 export function Card({ children, className = "", ...props }: CardProps) {
   return (
     <div
-      className={`rounded-xl border border-slate-800/80 bg-slate-900/60 p-6 shadow-sm backdrop-blur-sm transition-all ${className}`}
+      className={`rounded-2xl border border-[#9bfeff]/80 bg-[#ffffff] p-5 sm:p-6 shadow-[0_12px_30px_-20px_rgba(0,0,0,0.16)] transition-colors ${className}`}
       {...props}
     >
       {children}
@@ -23,7 +23,7 @@ export function CardHeader({
   children: React.ReactNode;
   className?: string;
 }) {
-  return <div className={`mb-4 space-y-1 ${className}`}>{children}</div>;
+  return <div className={`mb-3 space-y-1 ${className}`}>{children}</div>;
 }
 
 export function CardTitle({
@@ -34,9 +34,7 @@ export function CardTitle({
   className?: string;
 }) {
   return (
-    <h3
-      className={`text-lg font-semibold tracking-tight text-slate-100 ${className}`}
-    >
+    <h3 className={`text-base font-semibold tracking-tight text-[var(--ink)] ${className}`}>
       {children}
     </h3>
   );
@@ -49,7 +47,7 @@ export function CardDescription({
   children: React.ReactNode;
   className?: string;
 }) {
-  return <p className={`text-sm text-slate-400 ${className}`}>{children}</p>;
+  return <p className={`text-xs text-[var(--ink-secondary)] ${className}`}>{children}</p>;
 }
 
 export function CardContent({
@@ -59,7 +57,7 @@ export function CardContent({
   children: React.ReactNode;
   className?: string;
 }) {
-  return <div className={`space-y-4 ${className}`}>{children}</div>;
+  return <div className={`space-y-3 ${className}`}>{children}</div>;
 }
 
 export function CardFooter({
@@ -70,9 +68,8 @@ export function CardFooter({
   className?: string;
 }) {
   return (
-    <div className={`mt-6 pt-4 border-t border-slate-800/80 ${className}`}>
+    <div className={`mt-5 pt-4 border-t border-[#9bfeff]/60 ${className}`}>
       {children}
     </div>
   );
 }
-

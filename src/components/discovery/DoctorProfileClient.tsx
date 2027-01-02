@@ -99,7 +99,7 @@ export function DoctorProfileClient({
         setProfile(res.data);
         setProfileMsg({
           type: "ok",
-          text: "Doctor profile saved. Changing your registration reference resets verification to pending.",
+          text: "Profile saved. Changing your registration reference asks your hospital to re-confirm.",
         });
         router.refresh();
       } else {
@@ -139,31 +139,31 @@ export function DoctorProfileClient({
   return (
     <div className="space-y-6">
       {/* Completeness & Verification Banner */}
-      <div className="rounded-2xl border border-slate-800 bg-slate-900/60 p-5 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+      <div className="rounded-2xl border border-[#9bfeff] bg-white/90 p-5 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
         <div className="space-y-1.5 flex-1">
           <div className="flex flex-wrap items-center gap-2">
-            <span className="text-xs font-semibold uppercase tracking-wider text-slate-400">
+            <span className="text-xs font-semibold uppercase tracking-wider text-[var(--ink-secondary)]">
               Profile Completeness: {completeness.percent}%
             </span>
             <VerificationBadge
               status={profile?.verification_status || "pending"}
             />
           </div>
-          <div className="h-2 max-w-md rounded-full bg-slate-800 overflow-hidden">
+          <div className="h-2 max-w-md rounded-full bg-[#9bfeff]/25 overflow-hidden">
             <div
-              className="h-full bg-cyan-500 transition-all"
+              className="h-full bg-[#9bfeff] transition-all"
               style={{ width: `${completeness.percent}%` }}
             />
           </div>
-          <p className="text-[11px] text-slate-400">
+          <p className="text-[11px] text-[var(--ink-secondary)]">
             {completeness.missing.length > 0
               ? `Missing fields: ${completeness.missing.join(", ")}. `
               : "All core profile fields are completed. "}
             Profile completeness does not constitute professional verification.
           </p>
           {profile?.verification_note && (
-            <p className="text-xs text-amber-300">
-              Admin note: {profile.verification_note}
+            <p className="text-xs text-[var(--ink)]">
+              Hospital note: {profile.verification_note}
             </p>
           )}
         </div>
@@ -171,9 +171,9 @@ export function DoctorProfileClient({
 
       <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
         {/* Editable Doctor Profile */}
-        <div className="rounded-2xl border border-slate-800 bg-slate-900/60 p-6 space-y-4">
-          <h2 className="text-base font-bold text-white flex items-center gap-2">
-            <Stethoscope className="h-5 w-5 text-cyan-400" />
+        <div className="rounded-2xl border border-[#9bfeff] bg-white/90 p-6 space-y-4">
+          <h2 className="text-base font-bold text-[var(--ink)] flex items-center gap-2">
+            <Stethoscope className="h-5 w-5 text-[var(--ink-secondary)]" />
             <span>Public Professional Profile</span>
           </h2>
 
@@ -181,8 +181,8 @@ export function DoctorProfileClient({
             <div
               className={`flex items-center gap-2 rounded-lg border p-3 text-xs ${
                 profileMsg.type === "ok"
-                  ? "border-emerald-500/30 bg-emerald-500/10 text-emerald-300"
-                  : "border-rose-500/30 bg-rose-500/10 text-rose-300"
+                  ? "border-[#9bfeff] bg-[#9bfeff]/35 text-[var(--ink)]"
+                  : "border-[var(--ink)]/60 bg-[#9bfeff]/25 text-[var(--ink)]"
               }`}
             >
               {profileMsg.type === "ok" ? (
@@ -220,11 +220,11 @@ export function DoctorProfileClient({
               label="Registration Reference"
               maxLength={100}
               placeholder="Medical council registration number"
-              hint="Changing this resets verification status to Pending for admin review."
+              hint="Changing this resets verification status to Pending for hospital confirmation."
               value={registrationRef}
               onChange={(e) => setRegistrationRef(e.target.value)}
             />
-            <label className="flex items-center gap-2 text-xs text-slate-300 cursor-pointer">
+            <label className="flex items-center gap-2 text-xs text-[var(--ink)] cursor-pointer">
               <input
                 type="checkbox"
                 checked={showRegistrationRef}
@@ -255,7 +255,7 @@ export function DoctorProfileClient({
               onChange={(e) => setProfileImageUrl(e.target.value)}
             />
             <div className="space-y-1">
-              <label className="block text-xs font-semibold uppercase tracking-wider text-slate-300">
+              <label className="block text-xs font-semibold uppercase tracking-wider text-[var(--ink)]">
                 Professional Bio
               </label>
               <textarea
@@ -263,7 +263,7 @@ export function DoctorProfileClient({
                 maxLength={2000}
                 value={description}
                 onChange={(e) => setDescription(e.target.value)}
-                className="w-full rounded-lg border border-slate-700/80 bg-slate-950/90 px-3 py-2 text-xs text-slate-100 focus:outline-none focus:ring-2 focus:ring-teal-500"
+                className="w-full rounded-lg border border-[#9bfeff] bg-[#ffffff] px-3 py-2 text-xs text-[var(--ink)] focus:outline-none focus:ring-2 focus:ring-[var(--ink-secondary)]"
               />
             </div>
             <div className="flex justify-end">
@@ -275,9 +275,9 @@ export function DoctorProfileClient({
         </div>
 
         {/* Hospital Affiliation Request & History */}
-        <div className="rounded-2xl border border-slate-800 bg-slate-900/60 p-6 space-y-4">
-          <h2 className="text-base font-bold text-white flex items-center gap-2">
-            <Building2 className="h-5 w-5 text-emerald-400" />
+        <div className="rounded-2xl border border-[#9bfeff] bg-white/90 p-6 space-y-4">
+          <h2 className="text-base font-bold text-[var(--ink)] flex items-center gap-2">
+            <Building2 className="h-5 w-5 text-[var(--ink)]" />
             <span>Hospital Affiliations</span>
           </h2>
 
@@ -285,8 +285,8 @@ export function DoctorProfileClient({
             <div
               className={`flex items-center gap-2 rounded-lg border p-3 text-xs ${
                 affMsg.type === "ok"
-                  ? "border-emerald-500/30 bg-emerald-500/10 text-emerald-300"
-                  : "border-rose-500/30 bg-rose-500/10 text-rose-300"
+                  ? "border-[#9bfeff] bg-[#9bfeff]/35 text-[var(--ink)]"
+                  : "border-[var(--ink)]/60 bg-[#9bfeff]/25 text-[var(--ink)]"
               }`}
             >
               {affMsg.type === "ok" ? (
@@ -299,23 +299,23 @@ export function DoctorProfileClient({
           )}
 
           {hospitals.length === 0 ? (
-            <p className="text-xs text-slate-500">
+            <p className="text-xs text-[var(--ink-secondary)]">
               No registered hospitals are available to request affiliation yet.
             </p>
           ) : (
             <form
               onSubmit={handleRequestAffiliation}
-              className="space-y-3 rounded-xl border border-slate-800 bg-slate-950/50 p-4"
+              className="space-y-3 rounded-xl border border-[#9bfeff] bg-[#ffffff] p-4"
             >
               <div className="space-y-1.5">
-                <label className="block text-xs font-semibold uppercase tracking-wider text-slate-300">
+                <label className="block text-xs font-semibold uppercase tracking-wider text-[var(--ink)]">
                   Request Hospital Affiliation
                 </label>
                 <select
                   value={hospitalId}
                   onChange={(e) => setHospitalId(e.target.value)}
                   required
-                  className="w-full rounded-lg border border-slate-700/80 bg-slate-900/90 px-3 py-2.5 text-xs text-slate-100"
+                  className="w-full rounded-lg border border-[#9bfeff] bg-white/90 px-3 py-2.5 text-xs text-[var(--ink)]"
                 >
                   {hospitals.map((h) => (
                     <option key={h.id} value={h.id}>
@@ -353,7 +353,7 @@ export function DoctorProfileClient({
           )}
 
           {initialAssociations.length === 0 ? (
-            <p className="text-xs text-slate-500">
+            <p className="text-xs text-[var(--ink-secondary)]">
               No hospital affiliation requests or active links yet.
             </p>
           ) : (
@@ -361,20 +361,20 @@ export function DoctorProfileClient({
               {initialAssociations.map((a) => (
                 <div
                   key={a.id}
-                  className="rounded-xl border border-slate-800 bg-slate-950/60 p-3.5 text-xs space-y-1"
+                  className="rounded-xl border border-[#9bfeff] bg-[#ffffff] p-3.5 text-xs space-y-1"
                 >
                   <div className="flex flex-wrap items-center justify-between gap-2">
-                    <span className="font-semibold text-white">
+                    <span className="font-semibold text-[var(--ink)]">
                       {a.hospital_name || "Hospital"}
                     </span>
                     <AffiliationBadge status={a.status} />
                   </div>
-                  <div className="text-slate-400">
+                  <div className="text-[var(--ink-secondary)]">
                     {a.department || "General"}
                     {a.affiliation_title ? ` • ${a.affiliation_title}` : ""}
                   </div>
                   {a.response_note && (
-                    <div className="text-slate-500 italic">
+                    <div className="text-[var(--ink-secondary)] italic">
                       Hospital note: {a.response_note}
                     </div>
                   )}

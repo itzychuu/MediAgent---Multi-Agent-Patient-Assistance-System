@@ -17,34 +17,24 @@ export default function GlobalError({
   }, [error]);
 
   return (
-    <div className="flex min-h-screen flex-col items-center justify-center bg-slate-950 px-4 text-slate-100">
-      <div className="w-full max-w-md rounded-2xl border border-rose-500/30 bg-slate-900/90 p-8 shadow-2xl backdrop-blur-md text-center space-y-4">
-        <div className="mx-auto flex h-14 w-14 items-center justify-center rounded-2xl bg-rose-500/10 border border-rose-500/30 text-rose-400">
-          <AlertCircle className="h-7 w-7" />
+    <div className="flex min-h-screen flex-col items-center justify-center px-4 bg-gradient-to-br from-white via-[#ffffff] to-[#9bfeff]/45">
+      <div className="w-full max-w-sm rounded-3xl border border-[#9bfeff] bg-white/95 p-8 shadow-sm text-center space-y-4">
+        <div className="mx-auto flex h-12 w-12 items-center justify-center rounded-2xl bg-[#9bfeff]/25 text-[var(--ink)]">
+          <AlertCircle className="h-6 w-6" />
         </div>
-
-        <span className="inline-block rounded-full border border-rose-500/20 bg-rose-500/10 px-3 py-1 text-xs font-semibold text-rose-400">
-          Application Error
-        </span>
-
-        <h1 className="text-2xl font-bold tracking-tight text-white">
-          Something went wrong
-        </h1>
-
-        <p className="text-sm text-slate-400 leading-relaxed">
-          An unexpected system exception occurred while processing this request. Our error telemetry has logged the event.
+        <h1 className="text-xl font-semibold text-[var(--ink)]">Something went wrong</h1>
+        <p className="text-sm text-[var(--ink-secondary)]">
+          Please try again or return to the home page.
         </p>
-
-        <div className="pt-4 flex flex-col gap-2.5">
+        <div className="flex flex-col gap-2 pt-2">
           <Button variant="primary" onClick={() => reset()} className="w-full">
-            <RotateCcw className="h-4 w-4 mr-2" />
-            Try Again
+            <RotateCcw className="h-4 w-4" />
+            <span>Try again</span>
           </Button>
-
           <Link href="/">
-            <Button variant="outline" className="w-full text-slate-300">
-              <Home className="h-4 w-4 mr-2" />
-              Return to Home
+            <Button variant="outline" className="w-full">
+              <Home className="h-4 w-4" />
+              <span>Home</span>
             </Button>
           </Link>
         </div>
@@ -52,4 +42,3 @@ export default function GlobalError({
     </div>
   );
 }
-

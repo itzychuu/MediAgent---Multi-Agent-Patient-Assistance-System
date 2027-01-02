@@ -26,13 +26,8 @@ export default function LoginForm() {
     e.preventDefault();
     setError(null);
 
-    if (!email.trim()) {
-      setError("Please enter your registered email address.");
-      return;
-    }
-
-    if (!password) {
-      setError("Please enter your password.");
+    if (!email.trim() || !password) {
+      setError("Enter both your email and password.");
       return;
     }
 
@@ -48,11 +43,9 @@ export default function LoginForm() {
 
       if (authError) {
         if (authError.message.toLowerCase().includes("invalid login credentials")) {
-          setError("Incorrect email or password. Please verify and try again.");
+          setError("Incorrect email or password.");
         } else if (authError.message.toLowerCase().includes("email not confirmed")) {
-          setError(
-            "Your email has not been verified yet. Please check your inbox for the confirmation link."
-          );
+          setError("Please verify your email first.");
         } else {
           setError(authError.message);
         }
@@ -61,12 +54,11 @@ export default function LoginForm() {
       }
 
       if (!authData.user) {
-        setError("Unable to locate user session. Please try again.");
+        setError("Could not start session. Try again.");
         setLoading(false);
         return;
       }
 
-      // Fetch user profile from Supabase
       const { data: profile, error: profileError } = await supabase
         .from("profiles")
         .select("role, account_status")
@@ -74,55 +66,43 @@ export default function LoginForm() {
         .single();
 
       if (profileError || !profile) {
-        // Fallback to metadata if profile record is still synchronizing
         const rawRole = (authData.user.user_metadata?.role as string) || "patient";
         const sanitizedRole = ["patient", "doctor", "hospital"].includes(rawRole)
           ? (rawRole as UserProfile["role"])
           : "patient";
-
-        if (sanitizedRole === "doctor" || sanitizedRole === "hospital") {
-          router.push("/pending");
-        } else {
-          router.push(getDashboardForRole(sanitizedRole));
-        }
+        router.push(
+          sanitizedRole === "doctor" || sanitizedRole === "hospital"
+            ? "/pending"
+            : getDashboardForRole(sanitizedRole)
+        );
         router.refresh();
         return;
       }
 
-      // Check account status
       if (profile.account_status === "suspended") {
         router.push("/suspended");
         router.refresh();
         return;
       }
-
       if (profile.account_status === "pending") {
         router.push("/pending");
         router.refresh();
         return;
       }
 
-      // If user had requested a specific path and has proper permissions, send there, else role dashboard
       if (redirectPath && redirectPath.startsWith(`/${profile.role}`)) {
         router.push(redirectPath);
       } else {
         router.push(getDashboardForRole(profile.role as UserProfile["role"]));
       }
-
       router.refresh();
     } catch (err: unknown) {
-      console.error("Sign-in failure:", err);
-      const message =
-        err instanceof Error
-          ? err.message
-          : "An unexpected error occurred during sign-in. Please try again.";
-      if (message.toLowerCase().includes("failed to fetch")) {
-        setError(
-          "Unable to reach Supabase authentication service. Verify that NEXT_PUBLIC_SUPABASE_URL in .env.local matches your Supabase project URL, check your internet connection, and restart the dev server."
-        );
-      } else {
-        setError(message);
-      }
+      const message = err instanceof Error ? err.message : "Sign-in failed.";
+      setError(
+        message.toLowerCase().includes("failed to fetch")
+          ? "Cannot reach Supabase. Check NEXT_PUBLIC_SUPABASE_URL in .env.local and restart the dev server."
+          : message
+      );
       setLoading(false);
     }
   };
@@ -130,80 +110,61 @@ export default function LoginForm() {
   return (
     <form onSubmit={handleSubmit} className="space-y-4">
       {error && (
-        <div className="flex items-start gap-2.5 rounded-xl border border-rose-500/30 bg-rose-500/10 p-3.5 text-xs text-rose-300">
-          <AlertCircle className="h-4 w-4 shrink-0 text-rose-400 mt-0.5" />
-          <p className="leading-relaxed">{error}</p>
+        <div className="flex items-start gap-2 rounded-xl border border-[var(--ink)]/60 bg-[#9bfeff]/25 p-3 text-xs text-[var(--ink)]">
+          <AlertCircle className="h-4 w-4 shrink-0 mt-0.5" />
+          <p>{error}</p>
         </div>
       )}
 
-      <div>
-        <Input
-          label="Email Address"
-          type="email"
-          placeholder="name@hospital.org"
-          autoComplete="email"
-          value={email}
-          onChange={(e) => setEmail(e.target.value)}
-          disabled={loading}
-          required
-        />
-      </div>
+      <Input
+        label="Email"
+        type="email"
+        placeholder="you@example.com"
+        autoComplete="email"
+        value={email}
+        onChange={(e) => setEmail(e.target.value)}
+        disabled={loading}
+        required
+      />
 
       <div className="space-y-1.5">
-        <label
-          htmlFor="password"
-          className="block text-xs font-semibold uppercase tracking-wider text-slate-300"
-        >
+        <label htmlFor="password" className="block text-xs font-medium text-[var(--ink)]">
           Password
         </label>
         <div className="relative">
           <input
             id="password"
             type={showPassword ? "text" : "password"}
-            placeholder="••••••••"
+            placeholder="Your password"
             autoComplete="current-password"
             value={password}
             onChange={(e) => setPassword(e.target.value)}
             disabled={loading}
             required
-            className="w-full rounded-lg border border-slate-700/80 bg-slate-900/90 px-3.5 py-2.5 pr-10 text-sm text-slate-100 placeholder:text-slate-500 transition-colors focus:border-transparent focus:outline-none focus:ring-2 focus:ring-teal-500 hover:border-slate-600"
+            className="w-full rounded-xl border border-[#9bfeff] bg-white px-3.5 py-2.5 pr-10 text-sm text-[var(--ink)] placeholder:text-[var(--ink-muted)] focus:border-[var(--ink-secondary)] focus:outline-none focus:ring-2 focus:ring-[#9bfeff]"
           />
           <button
             type="button"
             onClick={() => setShowPassword(!showPassword)}
-            className="absolute right-3 top-1/2 -translate-y-1/2 text-slate-400 hover:text-slate-200"
+            className="absolute right-3 top-1/2 -translate-y-1/2 text-[var(--ink-secondary)] hover:text-[var(--ink)] cursor-pointer"
             aria-label={showPassword ? "Hide password" : "Show password"}
           >
-            {showPassword ? (
-              <EyeOff className="h-4 w-4" />
-            ) : (
-              <Eye className="h-4 w-4" />
-            )}
+            {showPassword ? <EyeOff className="h-4 w-4" /> : <Eye className="h-4 w-4" />}
           </button>
         </div>
       </div>
 
-      <Button
-        type="submit"
-        variant="primary"
-        className="w-full mt-2"
-        isLoading={loading}
-      >
-        <LogIn className="h-4 w-4 mr-2" />
-        Sign In to MediAgent
+      <Button type="submit" variant="primary" className="w-full" isLoading={loading}>
+        <LogIn className="h-4 w-4" />
+        Sign in
       </Button>
 
-      <div className="text-center pt-2">
-        <p className="text-xs text-slate-400">
-          Don&apos;t have an account?{" "}
-          <Link
-            href="/register"
-            className="font-semibold text-teal-400 hover:text-teal-300 transition underline underline-offset-4"
-          >
-            Create an account
-          </Link>
-        </p>
-      </div>
+      <p className="text-center text-xs text-[var(--ink-secondary)] pt-1">
+        New here?{" "}
+        <Link href="/register" className="font-semibold text-[var(--ink-secondary)] underline underline-offset-4">
+          Create account
+        </Link>
+      </p>
     </form>
   );
 }

@@ -61,7 +61,7 @@ export function AdminVerificationPanel({
 
   if (items.length === 0) {
     return (
-      <div className="rounded-xl border border-dashed border-slate-800 p-8 text-center text-xs text-slate-500">
+      <div className="rounded-xl border border-dashed border-[#9bfeff] p-8 text-center text-xs text-[var(--ink-secondary)]">
         No doctor or hospital profiles have been submitted yet.
       </div>
     );
@@ -73,8 +73,8 @@ export function AdminVerificationPanel({
         <div
           className={`flex items-center gap-2 rounded-lg border p-3 text-xs ${
             feedback.type === "ok"
-              ? "border-emerald-500/30 bg-emerald-500/10 text-emerald-300"
-              : "border-rose-500/30 bg-rose-500/10 text-rose-300"
+              ? "border-[#9bfeff] bg-[#9bfeff]/35 text-[var(--ink)]"
+              : "border-[var(--ink)]/60 bg-[#9bfeff]/25 text-[var(--ink)]"
           }`}
         >
           {feedback.type === "ok" ? (
@@ -91,11 +91,11 @@ export function AdminVerificationPanel({
         return (
           <div
             key={key}
-            className="rounded-xl border border-slate-800 bg-slate-900/60 p-4 flex flex-col lg:flex-row lg:items-center justify-between gap-4 text-xs"
+            className="rounded-xl border border-[#9bfeff] bg-white/90 p-4 flex flex-col lg:flex-row lg:items-center justify-between gap-4 text-xs"
           >
             <div className="space-y-1 min-w-0 flex-1">
               <div className="flex flex-wrap items-center gap-2">
-                <span className="font-semibold text-white">
+                <span className="font-semibold text-[var(--ink)]">
                   {item.display_name}
                 </span>
                 <Badge
@@ -106,10 +106,10 @@ export function AdminVerificationPanel({
                 </Badge>
                 <VerificationBadge status={item.verification_status} />
               </div>
-              <div className="text-slate-400">
+              <div className="text-[var(--ink-secondary)]">
                 {item.detail}
                 {" • "}Reg ref:{" "}
-                <span className="font-mono text-slate-300">
+                <span className="font-mono text-[var(--ink)]">
                   {item.registration_ref || "Not submitted"}
                 </span>
                 {" • "}Updated {new Date(item.updated_at).toLocaleDateString()}
@@ -122,7 +122,7 @@ export function AdminVerificationPanel({
                 onChange={(e) =>
                   setNotes((prev) => ({ ...prev, [key]: e.target.value }))
                 }
-                className="w-full max-w-md rounded-lg border border-slate-800 bg-slate-950/90 px-2.5 py-1.5 text-xs text-slate-200 placeholder:text-slate-500 mt-1"
+                className="w-full max-w-md rounded-lg border border-[#9bfeff] bg-[#ffffff] px-2.5 py-1.5 text-xs text-[var(--ink)] placeholder:text-[var(--ink-secondary)] mt-1"
               />
             </div>
 
@@ -132,7 +132,7 @@ export function AdminVerificationPanel({
                 variant="primary"
                 disabled={busyKey === key || item.verification_status === "verified"}
                 onClick={() => handleDecision(item, "verified")}
-                className="bg-emerald-600 hover:bg-emerald-500 text-white"
+                className="bg-[#9bfeff] hover:bg-[#9bfeff] text-[var(--ink)]"
               >
                 <CheckCircle2 className="h-3.5 w-3.5" />
                 <span>Verify</span>
@@ -142,7 +142,7 @@ export function AdminVerificationPanel({
                 variant="outline"
                 disabled={busyKey === key || item.verification_status === "rejected"}
                 onClick={() => handleDecision(item, "rejected")}
-                className="border-rose-900/50 text-rose-400 hover:bg-rose-500/10"
+                className="border-[var(--ink)]/60 text-[var(--ink)] hover:bg-[#9bfeff]/25"
               >
                 <XCircle className="h-3.5 w-3.5" />
                 <span>Reject</span>

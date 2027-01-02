@@ -44,15 +44,15 @@ export function ProfileForm({ profile }: ProfileFormProps) {
   return (
     <form onSubmit={handleSubmit} className="space-y-6">
       {successMessage && (
-        <div className="flex items-center gap-2.5 rounded-xl border border-teal-500/30 bg-teal-500/10 p-4 text-xs text-teal-300">
-          <CheckCircle2 className="h-4 w-4 shrink-0 text-teal-400" />
+        <div className="flex items-center gap-2.5 rounded-xl border border-[#9bfeff] bg-[#9bfeff]/25 p-4 text-xs text-[var(--ink-secondary)]">
+          <CheckCircle2 className="h-4 w-4 shrink-0 text-[var(--ink-secondary)]" />
           <span>{successMessage}</span>
         </div>
       )}
 
       {errorMessage && (
-        <div className="flex items-center gap-2.5 rounded-xl border border-rose-500/30 bg-rose-500/10 p-4 text-xs text-rose-300">
-          <AlertCircle className="h-4 w-4 shrink-0 text-rose-400" />
+        <div className="flex items-center gap-2.5 rounded-xl border border-[var(--ink)]/60 bg-[#9bfeff]/25 p-4 text-xs text-[var(--ink)]">
+          <AlertCircle className="h-4 w-4 shrink-0 text-[var(--ink)]" />
           <span>{errorMessage}</span>
         </div>
       )}
@@ -94,45 +94,45 @@ export function ProfileForm({ profile }: ProfileFormProps) {
       </div>
 
       {/* Read-Only Protected Fields */}
-      <div className="rounded-xl border border-slate-800 bg-slate-900/40 p-5 space-y-4 mt-8">
-        <div className="flex items-center gap-2 text-xs font-semibold uppercase tracking-wider text-slate-400">
-          <Lock className="h-4 w-4 text-slate-500" />
+      <div className="rounded-xl border border-[#9bfeff] bg-white/90 p-5 space-y-4 mt-8">
+        <div className="flex items-center gap-2 text-xs font-semibold uppercase tracking-wider text-[var(--ink-secondary)]">
+          <Lock className="h-4 w-4 text-[var(--ink-secondary)]" />
           <span>Protected Security Properties</span>
         </div>
 
-        <p className="text-xs text-slate-400">
+        <p className="text-xs text-[var(--ink-secondary)]">
           The following properties are governed by server-side authorization policies and cannot be modified by the client.
         </p>
 
         <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 pt-2">
-          <div className="rounded-lg border border-slate-800/80 bg-slate-950/60 p-3">
-            <span className="text-[11px] text-slate-500 block">Registered Email</span>
-            <span className="text-xs font-medium text-slate-200">{profile.email}</span>
+          <div className="rounded-lg border border-[#9bfeff] bg-[#ffffff] p-3">
+            <span className="text-[11px] text-[var(--ink-secondary)] block">Registered Email</span>
+            <span className="text-xs font-medium text-[var(--ink)]">{profile.email}</span>
           </div>
 
-          <div className="rounded-lg border border-slate-800/80 bg-slate-950/60 p-3">
-            <span className="text-[11px] text-slate-500 block">Assigned Role</span>
+          <div className="rounded-lg border border-[#9bfeff] bg-[#ffffff] p-3">
+            <span className="text-[11px] text-[var(--ink-secondary)] block">Assigned Role</span>
             <div className="mt-1">
               <RoleBadge role={profile.role} />
             </div>
           </div>
 
-          <div className="rounded-lg border border-slate-800/80 bg-slate-950/60 p-3">
-            <span className="text-[11px] text-slate-500 block">Account Status</span>
+          <div className="rounded-lg border border-[#9bfeff] bg-[#ffffff] p-3">
+            <span className="text-[11px] text-[var(--ink-secondary)] block">Account Status</span>
             <div className="mt-1">
               <StatusBadge status={profile.account_status} />
             </div>
           </div>
 
-          <div className="rounded-lg border border-slate-800/80 bg-slate-950/60 p-3">
-            <span className="text-[11px] text-slate-500 block">Member Since</span>
-            <span className="text-xs font-medium text-slate-200">
-              {new Date(profile.created_at).toLocaleDateString()}
+          <div className="rounded-lg border border-[#9bfeff] bg-[#ffffff] p-3">
+            <span className="text-[11px] text-[var(--ink-secondary)] block">Member Since</span>
+            <span className="text-xs font-medium text-[var(--ink)]">
+              {new Date(profile.created_at).toLocaleDateString("en-US", { year: "numeric", month: "short", day: "numeric", timeZone: "UTC" })}
             </span>
           </div>
         </div>
 
-        <div className="text-[11px] text-slate-500 font-mono pt-2 border-t border-slate-800/80">
+        <div className="text-[11px] text-[var(--ink-secondary)] font-mono pt-2 border-t border-[#9bfeff]">
           Unique UUID: {profile.id}
         </div>
       </div>

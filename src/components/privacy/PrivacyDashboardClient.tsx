@@ -285,8 +285,8 @@ export function PrivacyDashboardClient({
         <div
           className={`flex items-center gap-2 rounded-xl border p-3.5 text-xs ${
             feedback.type === "ok"
-              ? "border-emerald-500/30 bg-emerald-500/10 text-emerald-300"
-              : "border-rose-500/30 bg-rose-500/10 text-rose-300"
+              ? "border-[#9bfeff] bg-[#9bfeff]/35 text-[var(--ink)]"
+              : "border-[var(--ink)]/60 bg-[#9bfeff]/25 text-[var(--ink)]"
           }`}
         >
           {feedback.type === "ok" ? (
@@ -299,24 +299,24 @@ export function PrivacyDashboardClient({
       )}
 
       {/* Transparency Explainer */}
-      <div className="rounded-2xl border border-purple-500/25 bg-purple-500/5 p-5 text-xs text-slate-300 space-y-2">
-        <div className="flex items-center gap-2 font-semibold text-purple-300">
+      <div className="rounded-2xl border border-[#9bfeff] bg-[#9bfeff]/25 p-5 text-xs text-[var(--ink)] space-y-2">
+        <div className="flex items-center gap-2 font-semibold text-[var(--ink-secondary)]">
           <Info className="h-4 w-4 shrink-0" />
           <span>How MediAgent Privacy &amp; Memory Works</span>
         </div>
         <ul className="list-disc list-inside space-y-1 leading-relaxed">
           <li><strong>AI Memory</strong> is separate from conversation history and medical records. Deleting a conversation does not delete approved memories or medical records.</li>
           <li><strong>Disabling memory</strong> stops saving and stops retrieving memories, without erasing saved items.</li>
-          <li><strong>Medical records</strong> are never automatically exposed to AI or linked to memory. Sharing with doctors/hospitals (Phase 4) is a separate permission.</li>
+          <li><strong>Medical records</strong> are never automatically exposed to AI or linked to memory. Sharing with doctors or hospitals is a separate permission.</li>
           <li><strong>External AI providers:</strong> Deleting a memory removes it from MediAgent&apos;s active database; it cannot erase prior responses or logs retained by third-party LLM providers.</li>
         </ul>
       </div>
 
       {/* 1. Privacy Preferences Toggles */}
-      <div className="rounded-2xl border border-slate-800 bg-slate-900/60 p-6 space-y-4">
+      <div className="rounded-2xl border border-[#9bfeff] bg-white/90 p-6 space-y-4">
         <div className="flex flex-wrap items-center justify-between gap-2">
-          <h2 className="text-base font-bold text-white flex items-center gap-2">
-            <Lock className="h-5 w-5 text-purple-400" />
+          <h2 className="text-base font-bold text-[var(--ink)] flex items-center gap-2">
+            <Lock className="h-5 w-5 text-[var(--ink-secondary)]" />
             <span>Privacy &amp; Memory Preferences</span>
           </h2>
           <Badge variant={settings.memory_enabled ? "emerald" : "slate"} size="sm">
@@ -324,7 +324,7 @@ export function PrivacyDashboardClient({
           </Badge>
         </div>
 
-        <div className="divide-y divide-slate-800/80">
+        <div className="divide-y divide-[#9bfeff]/50">
           {toggleRows.map((row) => {
             const active = settings[row.key];
             const disabled =
@@ -336,13 +336,13 @@ export function PrivacyDashboardClient({
                 className="py-3.5 flex flex-col sm:flex-row sm:items-center justify-between gap-3"
               >
                 <div className="space-y-0.5 pr-4">
-                  <div className="text-xs font-semibold text-white">
+                  <div className="text-xs font-semibold text-[var(--ink)]">
                     {row.label}{" "}
-                    <span className="text-[10px] font-normal text-slate-500">
+                    <span className="text-[10px] font-normal text-[var(--ink-secondary)]">
                       ({row.section})
                     </span>
                   </div>
-                  <p className="text-[11px] text-slate-400 leading-relaxed">
+                  <p className="text-[11px] text-[var(--ink-secondary)] leading-relaxed">
                     {row.desc}
                   </p>
                 </div>
@@ -364,13 +364,13 @@ export function PrivacyDashboardClient({
       </div>
 
       {/* 2. Pending Memory Suggestions */}
-      <div className="rounded-2xl border border-slate-800 bg-slate-900/60 p-6 space-y-4">
-        <h2 className="text-base font-bold text-white flex items-center gap-2">
-          <Sparkles className="h-5 w-5 text-indigo-400" />
+      <div className="rounded-2xl border border-[#9bfeff] bg-white/90 p-6 space-y-4">
+        <h2 className="text-base font-bold text-[var(--ink)] flex items-center gap-2">
+          <Sparkles className="h-5 w-5 text-[var(--ink)]" />
           <span>Pending Memory Suggestions ({suggestions.length})</span>
         </h2>
         {suggestions.length === 0 ? (
-          <p className="text-xs text-slate-500">
+          <p className="text-xs text-[var(--ink-secondary)]">
             No pending suggestions. Unapproved suggestions are never used by the AI.
           </p>
         ) : (
@@ -378,7 +378,7 @@ export function PrivacyDashboardClient({
             {suggestions.map((s) => (
               <div
                 key={s.id}
-                className="rounded-xl border border-indigo-500/30 bg-slate-950/60 p-4 space-y-2.5 text-xs"
+                className="rounded-xl border border-[#9bfeff] bg-[#ffffff] p-4 space-y-2.5 text-xs"
               >
                 <div className="flex flex-wrap items-center gap-2">
                   <Badge variant="indigo" size="sm">
@@ -400,7 +400,7 @@ export function PrivacyDashboardClient({
                       [s.id]: e.target.value,
                     }))
                   }
-                  className="w-full rounded-lg border border-slate-700 bg-slate-900 px-3 py-2 text-xs text-slate-100"
+                  className="w-full rounded-lg border border-[#9bfeff] bg-white px-3 py-2 text-xs text-[var(--ink)]"
                 />
                 <div className="flex justify-end gap-2">
                   <Button
@@ -427,14 +427,14 @@ export function PrivacyDashboardClient({
       </div>
 
       {/* 3. Saved Memories */}
-      <div className="rounded-2xl border border-slate-800 bg-slate-900/60 p-6 space-y-4">
-        <h2 className="text-base font-bold text-white">
+      <div className="rounded-2xl border border-[#9bfeff] bg-white/90 p-6 space-y-4">
+        <h2 className="text-base font-bold text-[var(--ink)]">
           Saved Approved Memories ({memories.length})
         </h2>
 
         <form
           onSubmit={handleAddMemory}
-          className="rounded-xl border border-slate-800 bg-slate-950/50 p-4 space-y-3"
+          className="rounded-xl border border-[#9bfeff] bg-[#ffffff] p-4 space-y-3"
         >
           <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
             <Select
@@ -447,7 +447,7 @@ export function PrivacyDashboardClient({
               }))}
             />
             <div className="sm:col-span-2 space-y-1.5">
-              <label className="block text-xs font-semibold uppercase tracking-wider text-slate-300">
+              <label className="block text-xs font-semibold uppercase tracking-wider text-[var(--ink)]">
                 Add Patient-Provided Memory (max 500 chars)
               </label>
               <input
@@ -457,11 +457,11 @@ export function PrivacyDashboardClient({
                 value={newContent}
                 onChange={(e) => setNewContent(e.target.value)}
                 placeholder="e.g. Prefer short, plain-language bullet points."
-                className="w-full rounded-lg border border-slate-700/80 bg-slate-900/90 px-3.5 py-2.5 text-sm text-slate-100 placeholder:text-slate-500 focus:outline-none focus:ring-2 focus:ring-teal-500"
+                className="w-full rounded-lg border border-[#9bfeff] bg-white/90 px-3.5 py-2.5 text-sm text-[var(--ink)] placeholder:text-[var(--ink-secondary)] focus:outline-none focus:ring-2 focus:ring-[var(--ink-secondary)]"
               />
             </div>
           </div>
-          <label className="flex items-center gap-2 text-[11px] text-slate-400 cursor-pointer">
+          <label className="flex items-center gap-2 text-[11px] text-[var(--ink-secondary)] cursor-pointer">
             <input
               type="checkbox"
               checked={newSensitiveConfirm}
@@ -486,13 +486,13 @@ export function PrivacyDashboardClient({
         </form>
 
         {memories.length === 0 ? (
-          <p className="text-xs text-slate-500">No saved memories yet.</p>
+          <p className="text-xs text-[var(--ink-secondary)]">No saved memories yet.</p>
         ) : (
           <div className="space-y-2.5">
             {memories.map((m) => (
               <div
                 key={m.id}
-                className="rounded-xl border border-slate-800 bg-slate-950/60 p-4 text-xs space-y-2"
+                className="rounded-xl border border-[#9bfeff] bg-[#ffffff] p-4 text-xs space-y-2"
               >
                 {editingId === m.id ? (
                   <div className="space-y-2.5">
@@ -510,9 +510,9 @@ export function PrivacyDashboardClient({
                       maxLength={500}
                       value={editContent}
                       onChange={(e) => setEditContent(e.target.value)}
-                      className="w-full rounded-lg border border-slate-700 bg-slate-900 px-3 py-2 text-xs text-slate-100"
+                      className="w-full rounded-lg border border-[#9bfeff] bg-white px-3 py-2 text-xs text-[var(--ink)]"
                     />
-                    <label className="flex items-center gap-2 text-[11px] text-slate-400">
+                    <label className="flex items-center gap-2 text-[11px] text-[var(--ink-secondary)]">
                       <input
                         type="checkbox"
                         checked={editSensitiveConfirm}
@@ -546,16 +546,16 @@ export function PrivacyDashboardClient({
                             Sensitive
                           </Badge>
                         )}
-                        <span className="text-[10px] text-slate-500">
+                        <span className="text-[10px] text-[var(--ink-secondary)]">
                           {m.source === "approved_suggestion"
                             ? "Approved suggestion"
                             : "Patient provided"}
                         </span>
                       </div>
-                      <p className="text-slate-200 leading-relaxed break-words">
+                      <p className="text-[var(--ink)] leading-relaxed break-words">
                         {m.memory_content}
                       </p>
-                      <p className="text-[10px] text-slate-500">
+                      <p className="text-[10px] text-[var(--ink-secondary)]">
                         Updated {new Date(m.updated_at).toLocaleString()}
                       </p>
                     </div>
@@ -567,7 +567,7 @@ export function PrivacyDashboardClient({
                           setEditCategory(m.memory_category);
                           setEditContent(m.memory_content);
                         }}
-                        className="p-1.5 rounded-lg text-slate-400 hover:text-white hover:bg-slate-800 cursor-pointer"
+                        className="p-1.5 rounded-lg text-[var(--ink-secondary)] hover:text-[var(--ink)] hover:bg-[#9bfeff]/25 cursor-pointer"
                         aria-label="Edit memory"
                       >
                         <Pencil className="h-4 w-4" />
@@ -577,7 +577,7 @@ export function PrivacyDashboardClient({
                         onClick={() =>
                           setConfirmDeleteId(confirmDeleteId === m.id ? null : m.id)
                         }
-                        className="p-1.5 rounded-lg text-slate-500 hover:text-rose-400 hover:bg-rose-500/10 cursor-pointer"
+                        className="p-1.5 rounded-lg text-[var(--ink-secondary)] hover:text-[var(--ink)] hover:bg-[#9bfeff]/25 cursor-pointer"
                         aria-label="Delete memory"
                       >
                         <Trash2 className="h-4 w-4" />
@@ -587,8 +587,8 @@ export function PrivacyDashboardClient({
                 )}
 
                 {confirmDeleteId === m.id && (
-                  <div className="rounded-lg border border-rose-500/30 bg-rose-950/30 p-3 flex flex-wrap items-center justify-between gap-2">
-                    <span className="text-rose-200">
+                  <div className="rounded-lg border border-[var(--ink)]/60 bg-[#9bfeff]/25 p-3 flex flex-wrap items-center justify-between gap-2">
+                    <span className="text-[var(--ink)]">
                       Delete this memory? It will immediately stop being used for AI context.
                     </span>
                     <div className="flex gap-2">
@@ -613,19 +613,19 @@ export function PrivacyDashboardClient({
       </div>
 
       {/* 4. Granular Consent Management */}
-      <div className="rounded-2xl border border-slate-800 bg-slate-900/60 p-6 space-y-4">
-        <h2 className="text-base font-bold text-white">Consent Management</h2>
+      <div className="rounded-2xl border border-[#9bfeff] bg-white/90 p-6 space-y-4">
+        <h2 className="text-base font-bold text-[var(--ink)]">Consent Management</h2>
         <div className="grid grid-cols-1 md:grid-cols-2 gap-3">
           {AI_CONSENT_TYPES.map((ct) => {
             const st = consentStatusFor(ct.value);
             return (
               <div
                 key={ct.value}
-                className="rounded-xl border border-slate-800 bg-slate-950/50 p-4 flex flex-col justify-between gap-3 text-xs"
+                className="rounded-xl border border-[#9bfeff] bg-[#ffffff] p-4 flex flex-col justify-between gap-3 text-xs"
               >
                 <div className="space-y-1">
                   <div className="flex items-center justify-between gap-2">
-                    <span className="font-semibold text-white">{ct.label}</span>
+                    <span className="font-semibold text-[var(--ink)]">{ct.label}</span>
                     <Badge
                       variant={
                         st === "granted"
@@ -639,7 +639,7 @@ export function PrivacyDashboardClient({
                       {st}
                     </Badge>
                   </div>
-                  <p className="text-[11px] text-slate-400 leading-relaxed">
+                  <p className="text-[11px] text-[var(--ink-secondary)] leading-relaxed">
                     {ct.description}
                   </p>
                 </div>
@@ -655,7 +655,7 @@ export function PrivacyDashboardClient({
                   <Button
                     size="sm"
                     variant="outline"
-                    className="text-rose-300 border-rose-500/30"
+                    className="text-[var(--ink)] border-[var(--ink)]/60"
                     disabled={busyKey === `consent-${ct.value}` || st === "revoked"}
                     onClick={() => handleConsent(ct.value, "revoked")}
                   >
@@ -669,23 +669,23 @@ export function PrivacyDashboardClient({
       </div>
 
       {/* 5. Data Management Shortcuts */}
-      <div className="rounded-2xl border border-slate-800 bg-slate-900/60 p-6 flex flex-col sm:flex-row sm:items-center justify-between gap-4 text-xs">
+      <div className="rounded-2xl border border-[#9bfeff] bg-white/90 p-6 flex flex-col sm:flex-row sm:items-center justify-between gap-4 text-xs">
         <div className="space-y-1">
-          <h3 className="text-sm font-bold text-white">Data Management</h3>
-          <p className="text-slate-400">
+          <h3 className="text-sm font-bold text-[var(--ink)]">Data Management</h3>
+          <p className="text-[var(--ink-secondary)]">
             Manage or delete individual guidance conversations and medical records separately from your AI memories.
           </p>
         </div>
         <div className="flex flex-wrap gap-2 shrink-0">
           <Link href="/patient/guidance">
             <Button variant="outline" size="sm">
-              <MessageSquare className="h-3.5 w-3.5 text-indigo-400" />
+              <MessageSquare className="h-3.5 w-3.5 text-[var(--ink)]" />
               <span>Conversations</span>
             </Button>
           </Link>
           <Link href="/patient/medical-records">
             <Button variant="outline" size="sm">
-              <FileText className="h-3.5 w-3.5 text-emerald-400" />
+              <FileText className="h-3.5 w-3.5 text-[var(--ink)]" />
               <span>Medical Records</span>
             </Button>
           </Link>
@@ -693,24 +693,24 @@ export function PrivacyDashboardClient({
       </div>
 
       {/* 6. Privacy Activity History */}
-      <div className="rounded-2xl border border-slate-800 bg-slate-900/60 p-6 space-y-3">
-        <h2 className="text-sm font-bold text-white flex items-center gap-2">
-          <History className="h-4 w-4 text-purple-400" />
+      <div className="rounded-2xl border border-[#9bfeff] bg-white/90 p-6 space-y-3">
+        <h2 className="text-sm font-bold text-[var(--ink)] flex items-center gap-2">
+          <History className="h-4 w-4 text-[var(--ink-secondary)]" />
           <span>Privacy Activity History</span>
         </h2>
         {initialLogs.length === 0 ? (
-          <p className="text-xs text-slate-500">No privacy events recorded yet.</p>
+          <p className="text-xs text-[var(--ink-secondary)]">No privacy events recorded yet.</p>
         ) : (
-          <ul className="divide-y divide-slate-800/80 text-xs">
+          <ul className="divide-y divide-[#9bfeff]/50 text-xs">
             {initialLogs.map((log) => (
               <li
                 key={log.id}
                 className="py-2 flex items-center justify-between gap-2"
               >
-                <span className="text-slate-300 capitalize">
+                <span className="text-[var(--ink)] capitalize">
                   {log.event_type.replace(/_/g, " ")}
                 </span>
-                <span className="text-slate-500 shrink-0">
+                <span className="text-[var(--ink-secondary)] shrink-0">
                   {new Date(log.created_at).toLocaleString()}
                 </span>
               </li>

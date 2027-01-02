@@ -14,8 +14,8 @@ import {
   Brain,
   Search,
   Users,
-  CheckCircle2,
   Lock,
+  Layers,
 } from "lucide-react";
 import { UserProfile, UserRole } from "@/types";
 import { createClient } from "@/lib/supabase/client";
@@ -30,8 +30,6 @@ interface NavItemConfig {
   title: string;
   href: string;
   icon: React.ElementType;
-  badge?: string;
-  isPlaceholder?: boolean;
 }
 
 export function Sidebar({ user, isOpen, onClose }: SidebarProps) {
@@ -53,149 +51,34 @@ export function Sidebar({ user, isOpen, onClose }: SidebarProps) {
     switch (role) {
       case "patient":
         return [
-          {
-            title: "Patient Dashboard",
-            href: "/patient",
-            icon: LayoutDashboard,
-          },
-          {
-            title: "Symptom Assessment",
-            href: "/patient/assessment",
-            icon: Stethoscope,
-            badge: "Active",
-          },
-          {
-            title: "Health Guidance",
-            href: "/patient/guidance",
-            icon: Brain,
-            badge: "Active",
-          },
-          {
-            title: "Medical Records",
-            href: "/patient/medical-records",
-            icon: FileText,
-            badge: "Active",
-          },
-          {
-            title: "Find Doctors",
-            href: "/patient/doctors",
-            icon: Search,
-            badge: "Active",
-          },
-          {
-            title: "Find Hospitals",
-            href: "/patient/hospitals",
-            icon: Building2,
-            badge: "Active",
-          },
-          {
-            title: "AI Privacy & Memory",
-            href: "/patient/privacy",
-            icon: Lock,
-            badge: "Active",
-          },
-          {
-            title: "My Profile",
-            href: "/profile",
-            icon: User,
-          },
+          { title: "Home", href: "/patient", icon: LayoutDashboard },
+          { title: "Symptom check", href: "/patient/assessment", icon: Stethoscope },
+          { title: "Health chat", href: "/patient/guidance", icon: Brain },
+          { title: "Records", href: "/patient/medical-records", icon: FileText },
+          { title: "Doctors", href: "/patient/doctors", icon: Search },
+          { title: "Hospitals", href: "/patient/hospitals", icon: Building2 },
+          { title: "Privacy", href: "/patient/privacy", icon: Lock },
         ];
-
       case "doctor":
         return [
-          {
-            title: "Doctor Dashboard",
-            href: "/doctor",
-            icon: LayoutDashboard,
-          },
-          {
-            title: "Consultation Queue",
-            href: "#consultations",
-            icon: Stethoscope,
-            badge: "Upcoming",
-            isPlaceholder: true,
-          },
-          {
-            title: "Patient Summaries",
-            href: "#patient-summaries",
-            icon: FileText,
-            badge: "Upcoming",
-            isPlaceholder: true,
-          },
-          {
-            title: "Doctor Profile",
-            href: "/doctor/profile",
-            icon: User,
-          },
-          {
-            title: "Account Settings",
-            href: "/profile",
-            icon: ShieldCheck,
-          },
+          { title: "Home", href: "/doctor", icon: LayoutDashboard },
+          { title: "My profile", href: "/doctor/profile", icon: User },
+          { title: "Account", href: "/profile", icon: ShieldCheck },
         ];
-
       case "hospital":
         return [
-          {
-            title: "Hospital Center",
-            href: "/hospital",
-            icon: Building2,
-          },
-          {
-            title: "Departments",
-            href: "#departments",
-            icon: Building2,
-            badge: "Upcoming",
-            isPlaceholder: true,
-          },
-          {
-            title: "Affiliated Doctors",
-            href: "#affiliates",
-            icon: Users,
-            badge: "Upcoming",
-            isPlaceholder: true,
-          },
-          {
-            title: "Hospital Profile",
-            href: "/hospital/profile",
-            icon: User,
-          },
-          {
-            title: "Account Settings",
-            href: "/profile",
-            icon: ShieldCheck,
-          },
+          { title: "Home", href: "/hospital", icon: LayoutDashboard },
+          { title: "Departments", href: "/hospital/departments", icon: Layers },
+          { title: "Doctors", href: "/hospital/doctors", icon: Users },
+          { title: "Hospital profile", href: "/hospital/profile", icon: Building2 },
         ];
-
       case "admin":
         return [
-          {
-            title: "Admin Dashboard",
-            href: "/admin",
-            icon: ShieldCheck,
-          },
-          {
-            title: "Provider Verifications",
-            href: "/admin#verifications",
-            icon: ShieldCheck,
-          },
-          {
-            title: "Account Verifications",
-            href: "/admin#approvals",
-            icon: CheckCircle2,
-          },
-          {
-            title: "User Directory",
-            href: "/admin#users",
-            icon: Users,
-          },
-          {
-            title: "Admin Profile",
-            href: "/profile",
-            icon: User,
-          },
+          { title: "Overview", href: "/admin", icon: ShieldCheck },
+          { title: "Verifications", href: "/admin#verifications", icon: Building2 },
+          { title: "Users", href: "/admin#users", icon: Users },
+          { title: "Account", href: "/profile", icon: User },
         ];
-
       default:
         return [];
     }
@@ -205,96 +88,68 @@ export function Sidebar({ user, isOpen, onClose }: SidebarProps) {
 
   return (
     <>
-      {/* Mobile backdrop */}
       {isOpen && (
         <div
-          className="fixed inset-0 z-40 bg-slate-950/80 backdrop-blur-sm md:hidden"
+          className="fixed inset-0 z-40 bg-[var(--ink)]/25 backdrop-blur-sm md:hidden"
           onClick={onClose}
         />
       )}
 
-      {/* Sidebar container */}
       <aside
-        className={`fixed top-16 bottom-0 left-0 z-40 flex w-64 flex-col justify-between border-r border-slate-800/80 bg-slate-950 px-3 py-4 transition-transform duration-200 ease-in-out md:translate-x-0 ${
+        className={`fixed top-16 bottom-0 left-0 z-40 flex w-60 flex-col justify-between border-r border-[#9bfeff] bg-white/90 px-3 py-5 backdrop-blur-md transition-transform duration-200 md:translate-x-0 ${
           isOpen ? "translate-x-0" : "-translate-x-full"
         }`}
       >
-        <div className="space-y-6">
-          {/* Role badge in sidebar */}
-          <div className="px-3 py-2 rounded-lg bg-slate-900/50 border border-slate-800/60">
-            <p className="text-[11px] font-semibold uppercase tracking-wider text-slate-400">
-              Workspace
+        <div className="space-y-4">
+          <div className="px-3 py-2.5 rounded-xl bg-gradient-to-r from-[#9bfeff]/25 to-white border border-[#9bfeff]">
+            <p className="text-[11px] text-[var(--ink-secondary)] capitalize">
+              {user.role} workspace
             </p>
-            <p className="text-sm font-semibold capitalize text-teal-300">
-              {user.role} Portal
+            <p className="text-sm font-semibold text-[var(--ink)] truncate">
+              {user.full_name}
             </p>
           </div>
 
-          {/* Navigation Links */}
           <nav className="space-y-1">
             {navItems.map((item) => {
               const Icon = item.icon;
-              const isActive = pathname === item.href;
-
-              if (item.isPlaceholder) {
-                return (
-                  <div
-                    key={item.title}
-                    className="flex items-center justify-between rounded-lg px-3 py-2.5 text-xs font-medium text-slate-500 cursor-not-allowed opacity-75"
-                    title="Feature planned for future phase"
-                  >
-                    <div className="flex items-center gap-3">
-                      <Icon className="h-4 w-4 shrink-0 text-slate-600" />
-                      <span>{item.title}</span>
-                    </div>
-                    {item.badge && (
-                      <span className="rounded bg-slate-800 px-1.5 py-0.5 text-[10px] font-medium text-slate-400">
-                        {item.badge}
-                      </span>
-                    )}
-                  </div>
-                );
-              }
+              const isActive =
+                pathname === item.href ||
+                (item.href !== `/${user.role}` &&
+                  !item.href.includes("#") &&
+                  pathname.startsWith(item.href));
 
               return (
                 <Link
                   key={item.href}
                   href={item.href}
                   onClick={onClose}
-                  className={`flex items-center justify-between rounded-lg px-3 py-2.5 text-xs font-medium transition-colors ${
+                  className={`flex items-center gap-3 rounded-xl px-3 py-2.5 text-sm font-medium transition-colors ${
                     isActive
-                      ? "bg-teal-500/15 text-teal-300 border border-teal-500/30"
-                      : "text-slate-300 hover:bg-slate-900 hover:text-white"
+                      ? "bg-gradient-to-r from-[#9bfeff] to-[#9bfeff]/25 text-[var(--ink)] shadow-sm"
+                      : "text-[var(--ink)] hover:bg-[#ffffff] hover:text-[var(--ink)]"
                   }`}
                 >
-                  <div className="flex items-center gap-3">
-                    <Icon
-                      className={`h-4 w-4 shrink-0 ${
-                        isActive ? "text-teal-400" : "text-slate-400"
-                      }`}
-                    />
-                    <span>{item.title}</span>
-                  </div>
-                  {item.badge && (
-                    <span className="rounded bg-teal-500/10 px-1.5 py-0.5 text-[10px] font-medium text-teal-400">
-                      {item.badge}
-                    </span>
-                  )}
+                  <Icon
+                    className={`h-4 w-4 shrink-0 ${
+                      isActive ? "text-[var(--ink)]" : "text-[var(--ink-secondary)]"
+                    }`}
+                  />
+                  <span>{item.title}</span>
                 </Link>
               );
             })}
           </nav>
         </div>
 
-        {/* Bottom Actions */}
-        <div className="pt-4 border-t border-slate-800/80 space-y-2">
+        <div className="pt-4 border-t border-[#9bfeff]/60">
           <button
             type="button"
             onClick={handleLogout}
-            className="flex w-full items-center gap-3 rounded-lg px-3 py-2.5 text-xs font-medium text-rose-400 hover:bg-rose-500/10 transition-colors cursor-pointer"
+            className="flex w-full items-center gap-3 rounded-xl px-3 py-2.5 text-sm font-medium text-[var(--ink)] hover:bg-[#9bfeff]/25 transition-colors cursor-pointer"
           >
             <LogOut className="h-4 w-4" />
-            <span>Sign Out</span>
+            <span>Sign out</span>
           </button>
         </div>
       </aside>
@@ -303,4 +158,3 @@ export function Sidebar({ user, isOpen, onClose }: SidebarProps) {
 }
 
 export default Sidebar;
-

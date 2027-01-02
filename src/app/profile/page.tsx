@@ -22,10 +22,10 @@ export default async function ProfilePage() {
     <DashboardShell user={user}>
       <div className="max-w-3xl mx-auto space-y-6">
         <div>
-          <h1 className="text-2xl sm:text-3xl font-bold tracking-tight text-white">
+          <h1 className="text-2xl sm:text-3xl font-bold tracking-tight text-[var(--ink)]">
             Profile Settings
           </h1>
-          <p className="text-sm text-slate-400 mt-1">
+          <p className="text-sm text-[var(--ink-secondary)] mt-1">
             Manage your account details and review your verified clinical role permissions.
           </p>
         </div>

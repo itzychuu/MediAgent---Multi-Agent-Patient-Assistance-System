@@ -12,27 +12,27 @@ export default async function NewAssessmentPage() {
   return (
     <div className="max-w-4xl mx-auto space-y-6">
       {/* Header with back navigation */}
-      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 border-b border-slate-800/80 pb-6">
+      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 border-b border-[#9bfeff] pb-6">
         <div>
           <Link
             href="/patient/assessment"
-            className="inline-flex items-center gap-1.5 text-xs font-semibold text-slate-400 hover:text-teal-300 transition mb-2"
+            className="inline-flex items-center gap-1.5 text-xs font-semibold text-[var(--ink-secondary)] hover:text-[var(--ink-secondary)] transition mb-2"
           >
             <ArrowLeft className="h-3.5 w-3.5" />
             <span>Back to Assessment Hub</span>
           </Link>
-          <h1 className="text-2xl sm:text-3xl font-bold tracking-tight text-white flex items-center gap-2.5">
-            <Stethoscope className="h-7 w-7 text-teal-400" />
+          <h1 className="text-2xl sm:text-3xl font-bold tracking-tight text-[var(--ink)] flex items-center gap-2.5">
+            <Stethoscope className="h-7 w-7 text-[var(--ink-secondary)]" />
             <span>New Symptom Assessment</span>
           </h1>
-          <p className="text-sm text-slate-400 mt-1">
+          <p className="text-sm text-[var(--ink-secondary)] mt-1">
             Complete the questionnaire below to evaluate your health concerns.
           </p>
         </div>
       </div>
 
       {/* Assessment Wizard */}
-      <div className="rounded-2xl border border-slate-800 bg-slate-900/60 p-6 md:p-8 backdrop-blur-md">
+      <div className="rounded-2xl border border-[#9bfeff] bg-white/90 p-6 md:p-8 backdrop-blur-md">
         <NewAssessmentWizard />
       </div>
     </div>

@@ -16,14 +16,15 @@ export interface SelectProps
 
 export const Select = React.forwardRef<HTMLSelectElement, SelectProps>(
   ({ className = "", label, error, hint, options, id, ...props }, ref) => {
-    const selectId = id || (label ? label.toLowerCase().replace(/\s+/g, "-") : undefined);
+    const selectId =
+      id || (label ? label.toLowerCase().replace(/\s+/g, "-") : undefined);
 
     return (
       <div className="w-full space-y-1.5">
         {label && (
           <label
             htmlFor={selectId}
-            className="block text-xs font-semibold uppercase tracking-wider text-slate-300"
+            className="block text-xs font-medium text-[var(--ink-secondary)]"
           >
             {label}
           </label>
@@ -31,10 +32,10 @@ export const Select = React.forwardRef<HTMLSelectElement, SelectProps>(
         <select
           ref={ref}
           id={selectId}
-          className={`w-full rounded-lg border bg-slate-900/90 px-3.5 py-2.5 text-sm text-slate-100 transition-colors focus:outline-none focus:ring-2 focus:ring-teal-500 focus:border-transparent ${
+          className={`w-full rounded-xl border bg-[#ffffff] px-3.5 py-2.5 text-sm text-[var(--ink)] transition-colors focus:outline-none focus:ring-2 focus:ring-[#9bfeff] ${
             error
-              ? "border-rose-500/80 focus:ring-rose-500"
-              : "border-slate-700/80 hover:border-slate-600"
+              ? "border-2 border-[var(--ink)]"
+              : "border-[#9bfeff]/80 hover:border-[#9bfeff] focus:border-[var(--ink)]"
           } ${className}`}
           {...props}
         >
@@ -42,18 +43,23 @@ export const Select = React.forwardRef<HTMLSelectElement, SelectProps>(
             <option
               key={option.value}
               value={option.value}
-              className="bg-slate-900 text-slate-100 py-1"
+              className="bg-[#ffffff] text-[var(--ink)]"
             >
               {option.label}
             </option>
           ))}
         </select>
-        {hint && !error && <p className="text-xs text-slate-400">{hint}</p>}
-        {error && <p className="text-xs font-medium text-rose-400">{error}</p>}
+        {hint && !error && (
+          <p className="text-xs text-[var(--ink-muted)]">{hint}</p>
+        )}
+        {error && (
+          <p className="text-xs font-semibold text-[var(--ink)]" role="alert">
+            {error}
+          </p>
+        )}
       </div>
     );
   }
 );
 
 Select.displayName = "Select";
-

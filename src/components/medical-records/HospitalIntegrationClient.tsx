@@ -173,10 +173,10 @@ export function HospitalIntegrationClient({
   return (
     <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
       {/* Hospital Profile Editor */}
-      <div className="rounded-2xl border border-slate-800 bg-slate-900/60 p-6 space-y-4">
+      <div className="rounded-2xl border border-[#9bfeff] bg-white/90 p-6 space-y-4">
         <div className="flex items-center justify-between gap-2">
-          <h2 className="text-base font-bold text-white flex items-center gap-2">
-            <Building2 className="h-5 w-5 text-emerald-400" />
+          <h2 className="text-base font-bold text-[var(--ink)] flex items-center gap-2">
+            <Building2 className="h-5 w-5 text-[var(--ink)]" />
             <span>Hospital Information</span>
           </h2>
           <Badge
@@ -197,8 +197,8 @@ export function HospitalIntegrationClient({
           <div
             className={`flex items-center gap-2 rounded-lg border p-3 text-xs ${
               profileMsg.type === "ok"
-                ? "border-emerald-500/30 bg-emerald-500/10 text-emerald-300"
-                : "border-rose-500/30 bg-rose-500/10 text-rose-300"
+                ? "border-[#9bfeff] bg-[#9bfeff]/35 text-[var(--ink)]"
+                : "border-[var(--ink)]/60 bg-[#9bfeff]/25 text-[var(--ink)]"
             }`}
           >
             {profileMsg.type === "ok" ? (
@@ -271,7 +271,7 @@ export function HospitalIntegrationClient({
             onChange={(e) => setProfileImageUrl(e.target.value)}
           />
           <div className="space-y-1">
-            <label className="block text-xs font-semibold uppercase tracking-wider text-slate-300">
+            <label className="block text-xs font-semibold uppercase tracking-wider text-[var(--ink)]">
               Description
             </label>
             <textarea
@@ -279,7 +279,7 @@ export function HospitalIntegrationClient({
               maxLength={2000}
               value={description}
               onChange={(e) => setDescription(e.target.value)}
-              className="w-full rounded-lg border border-slate-700/80 bg-slate-950/90 px-3 py-2 text-xs text-slate-100 focus:outline-none focus:ring-2 focus:ring-teal-500"
+              className="w-full rounded-lg border border-[#9bfeff] bg-[#ffffff] px-3 py-2 text-xs text-[var(--ink)] focus:outline-none focus:ring-2 focus:ring-[var(--ink-secondary)]"
             />
           </div>
           <div className="flex justify-end">
@@ -296,9 +296,9 @@ export function HospitalIntegrationClient({
       </div>
 
       {/* Affiliated Doctors Manager */}
-      <div className="rounded-2xl border border-slate-800 bg-slate-900/60 p-6 space-y-4">
-        <h2 className="text-base font-bold text-white flex items-center gap-2">
-          <Users className="h-5 w-5 text-teal-400" />
+      <div className="rounded-2xl border border-[#9bfeff] bg-white/90 p-6 space-y-4">
+        <h2 className="text-base font-bold text-[var(--ink)] flex items-center gap-2">
+          <Users className="h-5 w-5 text-[var(--ink-secondary)]" />
           <span>Affiliated Doctors</span>
         </h2>
 
@@ -306,8 +306,8 @@ export function HospitalIntegrationClient({
           <div
             className={`flex items-center gap-2 rounded-lg border p-3 text-xs ${
               assocMsg.type === "ok"
-                ? "border-emerald-500/30 bg-emerald-500/10 text-emerald-300"
-                : "border-rose-500/30 bg-rose-500/10 text-rose-300"
+                ? "border-[#9bfeff] bg-[#9bfeff]/35 text-[var(--ink)]"
+                : "border-[var(--ink)]/60 bg-[#9bfeff]/25 text-[var(--ink)]"
             }`}
           >
             {assocMsg.type === "ok" ? (
@@ -321,7 +321,7 @@ export function HospitalIntegrationClient({
 
         <form
           onSubmit={handleAddDoctor}
-          className="space-y-3 rounded-xl border border-slate-800 bg-slate-950/50 p-4"
+          className="space-y-3 rounded-xl border border-[#9bfeff] bg-[#ffffff] p-4"
         >
           <Input
             label="Active Doctor Email"
@@ -361,7 +361,7 @@ export function HospitalIntegrationClient({
         </form>
 
         {associations.length === 0 ? (
-          <p className="text-xs text-slate-500 text-center py-6">
+          <p className="text-xs text-[var(--ink-secondary)] text-center py-6">
             No doctors are currently affiliated with this hospital.
           </p>
         ) : (
@@ -369,16 +369,16 @@ export function HospitalIntegrationClient({
             {associations.map((a) => (
               <div
                 key={a.id}
-                className="rounded-xl border border-slate-800 bg-slate-950/60 p-3.5 flex flex-col sm:flex-row sm:items-center justify-between gap-3 text-xs"
+                className="rounded-xl border border-[#9bfeff] bg-[#ffffff] p-3.5 flex flex-col sm:flex-row sm:items-center justify-between gap-3 text-xs"
               >
                 <div className="min-w-0 space-y-1">
                   <div className="flex flex-wrap items-center gap-2">
-                    <span className="font-semibold text-slate-100 truncate">
+                    <span className="font-semibold text-[var(--ink)] truncate">
                       Dr. {a.doctor_name || "Doctor"}
                     </span>
                     <AffiliationBadge status={a.status} />
                   </div>
-                  <div className="text-slate-400 truncate">
+                  <div className="text-[var(--ink-secondary)] truncate">
                     {a.doctor_email}
                     {a.department ? ` • ${a.department}` : ""}
                     {a.affiliation_title ? ` • ${a.affiliation_title}` : ""}
@@ -392,7 +392,7 @@ export function HospitalIntegrationClient({
                         size="sm"
                         variant="primary"
                         onClick={() => handleAffiliationDecision(a.id, "approve")}
-                        className="h-7 px-2.5 bg-emerald-600 hover:bg-emerald-500 text-white"
+                        className="h-7 px-2.5 bg-[#9bfeff] hover:bg-[#9bfeff] text-[var(--ink)]"
                       >
                         <CheckCircle2 className="h-3.5 w-3.5" />
                         <span>Approve</span>
@@ -402,7 +402,7 @@ export function HospitalIntegrationClient({
                         size="sm"
                         variant="outline"
                         onClick={() => handleAffiliationDecision(a.id, "reject")}
-                        className="h-7 px-2.5 text-rose-300 border-rose-500/30"
+                        className="h-7 px-2.5 text-[var(--ink)] border-[var(--ink)]/60"
                       >
                         <XCircle className="h-3.5 w-3.5" />
                         <span>Reject</span>
@@ -415,7 +415,7 @@ export function HospitalIntegrationClient({
                       size="sm"
                       variant="outline"
                       onClick={() => handleAffiliationDecision(a.id, "deactivate")}
-                      className="h-7 px-2.5 text-slate-300"
+                      className="h-7 px-2.5 text-[var(--ink)]"
                     >
                       Deactivate
                     </Button>

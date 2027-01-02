@@ -125,12 +125,14 @@ export async function searchDoctorsAction(
     }>;
 
     const docIds = doctorRows.map((r) => r.id);
+    // Only show doctors who are actively affiliated AND currently on duty (hospital-confirmed)
     const { data: assocRows } =
       docIds.length > 0
         ? await supabase
             .from("doctor_hospital_associations")
             .select("doctor_id, hospital_id, department, affiliation_title")
             .eq("status", "active")
+            .eq("attendance_status", "on_duty")
             .in("doctor_id", docIds)
         : { data: [] };
 
@@ -189,6 +191,10 @@ export async function searchDoctorsAction(
         affiliations: affMap.get(d.id) || [],
       }))
       .filter((c) => {
+        // Patient discovery shows only doctors who are currently on duty at a hospital
+        if (c.affiliations.length === 0) {
+          return false;
+        }
         if (deptFilter && !c.affiliations.some((a) => (a.department || "").toLowerCase().includes(deptFilter))) {
           return false;
         }
@@ -257,7 +263,16 @@ export async function getDoctorPublicDetailAction(
       .from("doctor_hospital_associations")
       .select("hospital_id, department, affiliation_title")
       .eq("doctor_id", doctorId)
-      .eq("status", "active");
+      .eq("status", "active")
+      .eq("attendance_status", "on_duty");
+
+    if (!assocRows || assocRows.length === 0) {
+      return {
+        success: false,
+        errorType: "UNAUTHORIZED",
+        error: "This doctor is not currently active on duty at a hospital.",
+      };
+    }
 
     const hospIds = ((assocRows || []) as Array<{ hospital_id: string }>).map(
       (a) => a.hospital_id
@@ -430,7 +445,8 @@ export async function getHospitalPublicDetailAction(
       .from("doctor_hospital_associations")
       .select("doctor_id, department, affiliation_title")
       .eq("hospital_id", hospitalId)
-      .eq("status", "active");
+      .eq("status", "active")
+      .eq("attendance_status", "on_duty");
 
     const docIds = ((assocRows || []) as Array<{ doctor_id: string }>).map(
       (a) => a.doctor_id

@@ -114,6 +114,12 @@ export interface HospitalProfile {
   updated_at: string;
 }
 
+export type AttendanceStatus =
+  | "off_duty"
+  | "pending_checkin"
+  | "on_duty"
+  | "pending_checkout";
+
 export interface DoctorHospitalAssociation {
   id: string;
   hospital_id: string;
@@ -121,6 +127,10 @@ export interface DoctorHospitalAssociation {
   department?: string | null;
   affiliation_title?: string | null;
   status: "pending" | "active" | "rejected" | "inactive";
+  attendance_status?: AttendanceStatus;
+  last_checkin_at?: string | null;
+  last_checkout_at?: string | null;
+  notes?: string | null;
   requested_by?: string | null;
   responded_at?: string | null;
   response_note?: string | null;
@@ -128,7 +138,24 @@ export interface DoctorHospitalAssociation {
   updated_at: string;
   doctor_name?: string;
   doctor_email?: string;
+  doctor_account_status?: string;
+  doctor_specialization?: string | null;
+  doctor_qualifications?: string | null;
   hospital_name?: string;
+}
+
+export interface DoctorAttendanceRequest {
+  id: string;
+  association_id: string;
+  doctor_id: string;
+  hospital_id: string;
+  request_type: "checkin" | "checkout";
+  status: "pending" | "approved" | "rejected";
+  requested_at: string;
+  responded_at?: string | null;
+  response_note?: string | null;
+  doctor_name?: string;
+  department?: string | null;
 }
 
 export function getRecordCategoryLabel(value: string): string {

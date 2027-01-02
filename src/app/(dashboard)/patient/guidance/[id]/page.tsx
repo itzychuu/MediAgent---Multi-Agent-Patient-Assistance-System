@@ -44,26 +44,26 @@ export default async function GuidanceConversationPage({
   return (
     <div className="max-w-4xl mx-auto space-y-5">
       {/* Top Navigation */}
-      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-b border-slate-800/80 pb-4">
+      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-b border-[#9bfeff] pb-4">
         <div>
           <Link
             href="/patient/guidance"
-            className="inline-flex items-center gap-1.5 text-xs font-semibold text-slate-400 hover:text-indigo-300 transition mb-1.5"
+            className="inline-flex items-center gap-1.5 text-xs font-semibold text-[var(--ink-secondary)] hover:text-[var(--ink)] transition mb-1.5"
           >
             <ArrowLeft className="h-3.5 w-3.5" />
             <span>Back to Health Guidance</span>
           </Link>
-          <h1 className="text-xl sm:text-2xl font-bold tracking-tight text-white flex items-center gap-2">
-            <Brain className="h-6 w-6 text-indigo-400 shrink-0" />
+          <h1 className="text-xl sm:text-2xl font-bold tracking-tight text-[var(--ink)] flex items-center gap-2">
+            <Brain className="h-6 w-6 text-[var(--ink)] shrink-0" />
             <span>AI Health Guidance</span>
           </h1>
         </div>
 
         <Link
           href="/patient/assessment"
-          className="inline-flex items-center gap-1.5 rounded-lg border border-slate-700 bg-slate-900/70 px-3 py-1.5 text-xs font-medium text-slate-300 hover:border-teal-500/50 hover:text-teal-300 transition self-start sm:self-center"
+          className="inline-flex items-center gap-1.5 rounded-lg border border-[#9bfeff] bg-white/90 px-3 py-1.5 text-xs font-medium text-[var(--ink)] hover:border-[#9bfeff] hover:text-[var(--ink-secondary)] transition self-start sm:self-center"
         >
-          <Stethoscope className="h-3.5 w-3.5 text-teal-400" />
+          <Stethoscope className="h-3.5 w-3.5 text-[var(--ink-secondary)]" />
           <span>Disease Assessment</span>
         </Link>
       </div>

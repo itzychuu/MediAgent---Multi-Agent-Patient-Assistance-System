@@ -61,8 +61,8 @@ export function AdminUserTable({
   return (
     <div className="space-y-4">
       {actionError && (
-        <div className="flex items-center gap-2 rounded-lg border border-rose-500/30 bg-rose-500/10 p-3 text-xs text-rose-300">
-          <AlertCircle className="h-4 w-4 shrink-0 text-rose-400" />
+        <div className="flex items-center gap-2 rounded-lg border border-[var(--ink)]/60 bg-[#9bfeff]/25 p-3 text-xs text-[var(--ink)]">
+          <AlertCircle className="h-4 w-4 shrink-0 text-[var(--ink)]" />
           <span>{actionError}</span>
         </div>
       )}
@@ -70,13 +70,13 @@ export function AdminUserTable({
       {/* Filters and Search Bar */}
       <div className="flex flex-col sm:flex-row items-center justify-between gap-3">
         <div className="relative w-full sm:w-72">
-          <Search className="absolute left-3 top-1/2 -translate-y-1/2 h-4 w-4 text-slate-500" />
+          <Search className="absolute left-3 top-1/2 -translate-y-1/2 h-4 w-4 text-[var(--ink-secondary)]" />
           <input
             type="text"
             placeholder="Search by name or email..."
             value={searchTerm}
             onChange={(e) => setSearchTerm(e.target.value)}
-            className="w-full rounded-lg border border-slate-800 bg-slate-900/80 pl-9 pr-3 py-2 text-xs text-slate-100 placeholder:text-slate-500 focus:outline-none focus:ring-2 focus:ring-teal-500"
+            className="w-full rounded-lg border border-[#9bfeff] bg-white/90 pl-9 pr-3 py-2 text-xs text-[var(--ink)] placeholder:text-[var(--ink-secondary)] focus:outline-none focus:ring-2 focus:ring-[var(--ink-secondary)]"
           />
         </div>
 
@@ -84,7 +84,7 @@ export function AdminUserTable({
           <select
             value={selectedRole}
             onChange={(e) => setSelectedRole(e.target.value)}
-            className="rounded-lg border border-slate-800 bg-slate-900/80 px-2.5 py-2 text-xs text-slate-300 focus:outline-none focus:ring-1 focus:ring-teal-500"
+            className="rounded-lg border border-[#9bfeff] bg-white/90 px-2.5 py-2 text-xs text-[var(--ink)] focus:outline-none focus:ring-1 focus:ring-[var(--ink-secondary)]"
           >
             <option value="all">All Roles</option>
             <option value="patient">Patients</option>
@@ -96,7 +96,7 @@ export function AdminUserTable({
           <select
             value={selectedStatus}
             onChange={(e) => setSelectedStatus(e.target.value)}
-            className="rounded-lg border border-slate-800 bg-slate-900/80 px-2.5 py-2 text-xs text-slate-300 focus:outline-none focus:ring-1 focus:ring-teal-500"
+            className="rounded-lg border border-[#9bfeff] bg-white/90 px-2.5 py-2 text-xs text-[var(--ink)] focus:outline-none focus:ring-1 focus:ring-[var(--ink-secondary)]"
           >
             <option value="all">All Statuses</option>
             <option value="active">Active</option>
@@ -107,9 +107,9 @@ export function AdminUserTable({
       </div>
 
       {/* Users Table */}
-      <div className="overflow-x-auto rounded-xl border border-slate-800 bg-slate-900/60 backdrop-blur-sm">
-        <table className="w-full text-left text-xs text-slate-300">
-          <thead className="border-b border-slate-800 bg-slate-950/60 text-[11px] uppercase tracking-wider text-slate-400">
+      <div className="overflow-x-auto rounded-xl border border-[#9bfeff] bg-white/90 backdrop-blur-sm">
+        <table className="w-full text-left text-xs text-[var(--ink)]">
+          <thead className="border-b border-[#9bfeff] bg-[#ffffff] text-[11px] uppercase tracking-wider text-[var(--ink-secondary)]">
             <tr>
               <th className="px-4 py-3 font-semibold">User</th>
               <th className="px-4 py-3 font-semibold">Role</th>
@@ -118,12 +118,12 @@ export function AdminUserTable({
               <th className="px-4 py-3 font-semibold text-right">Actions</th>
             </tr>
           </thead>
-          <tbody className="divide-y divide-slate-800/80">
+          <tbody className="divide-y divide-[#9bfeff]/50">
             {filteredUsers.length === 0 ? (
               <tr>
                 <td
                   colSpan={5}
-                  className="px-4 py-8 text-center text-slate-500"
+                  className="px-4 py-8 text-center text-[var(--ink-secondary)]"
                 >
                   No user accounts matching the specified filter criteria.
                 </td>
@@ -132,13 +132,13 @@ export function AdminUserTable({
               filteredUsers.map((u) => (
                 <tr
                   key={u.id}
-                  className="hover:bg-slate-800/40 transition-colors"
+                  className="hover:bg-[#9bfeff]/25 transition-colors"
                 >
                   <td className="px-4 py-3">
-                    <div className="font-semibold text-slate-100">
+                    <div className="font-semibold text-[var(--ink)]">
                       {u.full_name}
                     </div>
-                    <div className="text-[11px] text-slate-400 font-mono">
+                    <div className="text-[11px] text-[var(--ink-secondary)] font-mono">
                       {u.email}
                     </div>
                   </td>
@@ -148,12 +148,12 @@ export function AdminUserTable({
                   <td className="px-4 py-3">
                     <StatusBadge status={u.account_status} />
                   </td>
-                  <td className="px-4 py-3 text-slate-400">
+                  <td className="px-4 py-3 text-[var(--ink-secondary)]">
                     {new Date(u.created_at).toLocaleDateString()}
                   </td>
                   <td className="px-4 py-3 text-right">
                     {u.id === currentAdminId ? (
-                      <span className="text-[11px] text-slate-500 italic">
+                      <span className="text-[11px] text-[var(--ink-secondary)] italic">
                         Current Account
                       </span>
                     ) : (
@@ -166,7 +166,7 @@ export function AdminUserTable({
                             onClick={() =>
                               handleStatusChange(u.id, "active")
                             }
-                            className="bg-emerald-600 hover:bg-emerald-500 text-white"
+                            className="bg-[#9bfeff] hover:bg-[#9bfeff] text-[var(--ink)]"
                           >
                             <CheckCircle2 className="h-3.5 w-3.5 mr-1" />
                             Approve
@@ -181,7 +181,7 @@ export function AdminUserTable({
                             onClick={() =>
                               handleStatusChange(u.id, "suspended")
                             }
-                            className="border-rose-900/50 text-rose-400 hover:bg-rose-500/10"
+                            className="border-[var(--ink)]/60 text-[var(--ink)] hover:bg-[#9bfeff]/25"
                           >
                             <Ban className="h-3.5 w-3.5 mr-1" />
                             Suspend
@@ -196,7 +196,7 @@ export function AdminUserTable({
                             onClick={() =>
                               handleStatusChange(u.id, "active")
                             }
-                            className="border-emerald-900/50 text-emerald-400 hover:bg-emerald-500/10"
+                            className="border-[#9bfeff] text-[var(--ink)] hover:bg-[#9bfeff]/35"
                           >
                             <RotateCcw className="h-3.5 w-3.5 mr-1" />
                             Reactivate

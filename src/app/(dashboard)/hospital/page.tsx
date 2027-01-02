@@ -1,23 +1,18 @@
 import React from "react";
 import Link from "next/link";
 import {
-  Building2,
+  Layers,
   Users,
-  ShieldCheck,
-  User,
+  Building2,
   FileText,
+  ArrowRight,
   AlertTriangle,
 } from "lucide-react";
 import { requireRole } from "@/lib/auth/authorization";
-import {
-  getDoctorHospitalAssociationsAction,
-  getHospitalProfileAction,
-} from "@/lib/medical-records/hospital-actions";
+import { getHospitalDoctorsAndRequestsAction } from "@/lib/hospital/attendance-actions";
 import { getSharedWithMeRecordsAction } from "@/lib/medical-records/records-actions";
-import { HospitalIntegrationClient } from "@/components/medical-records/HospitalIntegrationClient";
+import { HospitalDoctorsClient } from "@/components/hospital/HospitalDoctorsClient";
 import { SharedRecordsPanel } from "@/components/medical-records/SharedRecordsPanel";
-import { Card, CardHeader, CardTitle, CardContent } from "@/components/ui/Card";
-import { RoleBadge, StatusBadge } from "@/components/ui/Badge";
 import { Button } from "@/components/ui/Button";
 
 export const dynamic = "force-dynamic";
@@ -25,135 +20,141 @@ export const dynamic = "force-dynamic";
 export default async function HospitalDashboardPage() {
   const user = await requireRole(["hospital"]);
 
-  const [profileRes, assocRes, sharesRes] = await Promise.all([
-    getHospitalProfileAction(),
-    getDoctorHospitalAssociationsAction(),
+  const [overviewRes, sharesRes] = await Promise.all([
+    getHospitalDoctorsAndRequestsAction(),
     getSharedWithMeRecordsAction(),
   ]);
 
-  const profile = profileRes.data ?? null;
-  const associations = assocRes.data ?? [];
+  const departments = overviewRes.data?.departments ?? [];
+  const associations = overviewRes.data?.associations ?? [];
+  const pendingAttendance = overviewRes.data?.pendingAttendance ?? [];
   const shares = sharesRes.data ?? [];
+
+  const activeDoctors = associations.filter((a) => a.status === "active");
+  const onDutyCount = activeDoctors.filter(
+    (a) => a.attendance_status === "on_duty"
+  ).length;
+  const pendingCount =
+    associations.filter((a) => a.status === "pending").length +
+    pendingAttendance.length;
+
   const configError =
-    (!profileRes.success && profileRes.error) ||
-    (!assocRes.success && assocRes.error) ||
+    (!overviewRes.success && overviewRes.error) ||
     (!sharesRes.success && sharesRes.error) ||
     null;
 
   return (
     <div className="space-y-8">
-      {/* Top Banner */}
-      <div className="flex flex-col md:flex-row md:items-center justify-between gap-4 border-b border-slate-800/80 pb-6">
+      {/* Unified Header */}
+      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
         <div>
-          <div className="flex items-center gap-2 mb-1">
-            <span className="text-xs font-semibold uppercase tracking-wider text-emerald-400">
-              Healthcare Facility Portal
-            </span>
-            <RoleBadge role={user.role} />
-            <StatusBadge status={user.account_status} />
-          </div>
-          <h1 className="text-2xl sm:text-3xl font-bold tracking-tight text-white">
-            {profile?.hospital_name || user.full_name}
+          <h1 className="text-2xl sm:text-3xl font-semibold tracking-tight text-[var(--ink)]">
+            {user.full_name}
           </h1>
-          <p className="text-sm text-slate-400 mt-1">
-            Institutional hospital profile, affiliated physicians, and patient-authorized shared medical records.
+          <p className="text-sm text-[var(--ink-secondary)] mt-1">
+            Manage departments, confirm doctors, and approve daily check-ins.
           </p>
         </div>
-
-        <Link href="/profile">
-          <Button variant="outline" size="sm" className="w-full sm:w-auto">
-            <User className="h-4 w-4 mr-2 text-emerald-400" />
-            Facility Account
+        <Link href="/hospital/departments">
+          <Button variant="primary">
+            <Layers className="h-4 w-4" />
+            <span>Manage departments</span>
           </Button>
         </Link>
       </div>
 
       {configError && (
-        <div className="rounded-2xl border border-amber-500/40 bg-amber-500/10 p-4 flex items-start gap-3 text-xs text-amber-200">
-          <AlertTriangle className="h-5 w-5 shrink-0 text-amber-400 mt-0.5" />
-          <p className="leading-relaxed">{configError}</p>
+        <div className="rounded-xl border border-dashed border-[#9bfeff] bg-[#9bfeff]/20 p-4 flex items-start gap-2.5 text-xs text-[var(--ink)]">
+          <AlertTriangle className="h-4 w-4 shrink-0 mt-0.5" />
+          <p>{configError}</p>
         </div>
       )}
 
-      {/* Hospital Metrics */}
-      <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
-        <Card className="border-emerald-500/20 bg-emerald-500/5">
-          <CardHeader>
-            <div className="flex items-center justify-between">
-              <span className="text-xs font-semibold uppercase tracking-wider text-emerald-400">
-                Verification Status
-              </span>
-              <ShieldCheck className="h-5 w-5 text-emerald-400" />
-            </div>
-            <CardTitle className="text-xl capitalize">
-              {profile?.verification_status || "Pending"}
-            </CardTitle>
-          </CardHeader>
-          <CardContent className="text-xs text-slate-300 space-y-2">
-            <p>
-              Only administrators can update hospital verification status. No unrestricted patient access is granted.
-            </p>
-            <div className="pt-2 border-t border-emerald-500/20 text-slate-400">
-              Center ID: <span className="font-mono text-slate-200">{user.id.slice(0, 8)}...</span>
-            </div>
-          </CardContent>
-        </Card>
-
-        <Card>
-          <CardHeader>
-            <div className="flex items-center justify-between">
-              <span className="text-xs font-semibold uppercase tracking-wider text-cyan-400">
-                Departments Listed
-              </span>
-              <Building2 className="h-5 w-5 text-cyan-400" />
-            </div>
-            <CardTitle className="text-xl">
-              {profile?.departments?.length || 0}
-            </CardTitle>
-          </CardHeader>
-          <CardContent className="text-xs text-slate-300">
-            {profile?.departments?.length
-              ? profile.departments.join(", ")
-              : "Add your active departments below."}
-          </CardContent>
-        </Card>
-
-        <Card>
-          <CardHeader>
-            <div className="flex items-center justify-between">
-              <span className="text-xs font-semibold uppercase tracking-wider text-teal-400">
-                Affiliated Doctors
-              </span>
-              <Users className="h-5 w-5 text-teal-400" />
-            </div>
-            <CardTitle className="text-xl">{associations.length}</CardTitle>
-          </CardHeader>
-          <CardContent className="text-xs text-slate-300">
-            {shares.length} patient-authorized record{" "}
-            {shares.length === 1 ? "share" : "shares"}.
-          </CardContent>
-        </Card>
+      {/* Unified 3 Live Stats */}
+      <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
+        <div className="rounded-2xl border border-[#9bfeff] bg-white/90 p-5">
+          <p className="text-xs text-[var(--ink-secondary)]">Departments</p>
+          <p className="text-2xl font-semibold text-[var(--ink)] mt-1">
+            {departments.length}
+          </p>
+        </div>
+        <div className="rounded-2xl border border-[#9bfeff] bg-white/90 p-5">
+          <p className="text-xs text-[var(--ink-secondary)]">Doctors on duty</p>
+          <p className="text-2xl font-semibold text-[var(--ink)] mt-1">
+            {onDutyCount} / {activeDoctors.length}
+          </p>
+        </div>
+        <div className="rounded-2xl border border-[#9bfeff] bg-white/90 p-5">
+          <p className="text-xs text-[var(--ink-secondary)]">Pending requests</p>
+          <p className="text-2xl font-semibold text-[var(--ink)] mt-1">
+            {pendingCount}
+          </p>
+        </div>
       </div>
 
-      {/* Hospital Profile & Doctor Association Management */}
-      <HospitalIntegrationClient
-        defaultHospitalName={user.full_name}
-        initialProfile={profile}
-        initialAssociations={associations}
-      />
+      {/* Unified Simple Action Row */}
+      <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
+        {[
+          {
+            title: "Departments",
+            desc: "Add or remove working departments.",
+            href: "/hospital/departments",
+            Icon: Layers,
+          },
+          {
+            title: "Affiliated doctors",
+            desc: "Sort by department and view duty status.",
+            href: "/hospital/doctors",
+            Icon: Users,
+          },
+          {
+            title: "Hospital profile",
+            desc: "Update address, contact, and details.",
+            href: "/hospital/profile",
+            Icon: Building2,
+          },
+        ].map(({ title, desc, href, Icon }) => (
+          <Link
+            key={href}
+            href={href}
+            className="group rounded-2xl border border-[#9bfeff] bg-white/90 p-5 flex flex-col justify-between gap-3 hover:border-[#9bfeff] hover:bg-gradient-to-br hover:from-white hover:to-[#9bfeff]/25 transition"
+          >
+            <div className="space-y-1.5">
+              <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-gradient-to-br from-[#9bfeff] to-[#9bfeff]/25 text-[var(--ink)]">
+                <Icon className="h-5 w-5" />
+              </div>
+              <h2 className="text-base font-semibold text-[var(--ink)]">{title}</h2>
+              <p className="text-xs text-[var(--ink-secondary)]">{desc}</p>
+            </div>
+            <span className="inline-flex items-center gap-1 text-xs font-semibold text-[var(--ink-secondary)]">
+              Open <ArrowRight className="h-3.5 w-3.5" />
+            </span>
+          </Link>
+        ))}
+      </div>
 
-      {/* Authorized Shared Patient Records */}
-      <Card>
-        <CardHeader>
-          <div className="flex items-center gap-2">
-            <FileText className="h-5 w-5 text-emerald-400" />
-            <CardTitle>Authorized Patient Records</CardTitle>
-          </div>
-        </CardHeader>
-        <CardContent>
-          <SharedRecordsPanel initialShares={shares} />
-        </CardContent>
-      </Card>
+      {/* Live Pending Confirmations, Attendance & Doctors Preview */}
+      <section className="space-y-3">
+        <h2 className="text-base font-semibold text-[var(--ink)]">
+          Doctors &amp; live requests
+        </h2>
+        <HospitalDoctorsClient
+          departments={departments}
+          initialAssociations={associations}
+          initialAttendance={pendingAttendance}
+        />
+      </section>
+
+      {/* Shared Patient Records */}
+      <section className="rounded-2xl border border-[#9bfeff] bg-white/90 p-6 space-y-4">
+        <div className="flex items-center gap-2">
+          <FileText className="h-5 w-5 text-[var(--ink-secondary)]" />
+          <h2 className="text-base font-semibold text-[var(--ink)]">
+            Shared patient records
+          </h2>
+        </div>
+        <SharedRecordsPanel initialShares={shares} />
+      </section>
     </div>
   );
 }

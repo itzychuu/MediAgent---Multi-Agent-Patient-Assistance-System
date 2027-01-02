@@ -37,25 +37,25 @@ export default async function AssessmentDetailPage({
   return (
     <div className="max-w-4xl mx-auto space-y-8">
       {/* Top Header */}
-      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 border-b border-slate-800/80 pb-6">
+      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 border-b border-[#9bfeff] pb-6">
         <div>
           <Link
             href="/patient/assessment"
-            className="inline-flex items-center gap-1.5 text-xs font-semibold text-slate-400 hover:text-teal-300 transition mb-2"
+            className="inline-flex items-center gap-1.5 text-xs font-semibold text-[var(--ink-secondary)] hover:text-[var(--ink-secondary)] transition mb-2"
           >
             <ArrowLeft className="h-3.5 w-3.5" />
             <span>Back to Assessment Hub</span>
           </Link>
-          <h1 className="text-2xl sm:text-3xl font-bold tracking-tight text-white flex items-center gap-2.5">
+          <h1 className="text-2xl sm:text-3xl font-bold tracking-tight text-[var(--ink)] flex items-center gap-2.5">
             <span>{assessment.title}</span>
           </h1>
-          <div className="flex items-center gap-3 text-xs text-slate-400 mt-1">
+          <div className="flex items-center gap-3 text-xs text-[var(--ink-secondary)] mt-1">
             <span className="flex items-center gap-1">
-              <Calendar className="h-3.5 w-3.5 text-teal-400" />
+              <Calendar className="h-3.5 w-3.5 text-[var(--ink-secondary)]" />
               {new Date(assessment.created_at).toLocaleString()}
             </span>
             <span>&bull;</span>
-            <span className="capitalize text-slate-300 font-medium">
+            <span className="capitalize text-[var(--ink)] font-medium">
               Status: {assessment.status.replace(/_/g, " ")}
             </span>
           </div>
@@ -63,7 +63,7 @@ export default async function AssessmentDetailPage({
 
         <Link href="/patient/assessment/new">
           <Button variant="outline" size="sm">
-            <RotateCcw className="h-3.5 w-3.5 mr-1.5 text-teal-400" />
+            <RotateCcw className="h-3.5 w-3.5 mr-1.5 text-[var(--ink-secondary)]" />
             New Assessment
           </Button>
         </Link>
@@ -78,22 +78,22 @@ export default async function AssessmentDetailPage({
           />
 
           {/* Initial reported symptoms context */}
-          <div className="rounded-2xl border border-slate-800 bg-slate-900/40 p-6 space-y-3">
-            <h3 className="text-xs font-bold uppercase tracking-wider text-slate-400">
+          <div className="rounded-2xl border border-[#9bfeff] bg-white/90 p-6 space-y-3">
+            <h3 className="text-xs font-bold uppercase tracking-wider text-[var(--ink-secondary)]">
               Reported Symptoms Context
             </h3>
             <div className="flex flex-wrap gap-2">
               {assessment.initial_symptoms?.primarySymptoms?.map((s) => (
                 <span
                   key={s.id}
-                  className="rounded-lg bg-slate-800 px-3 py-1.5 text-xs font-medium text-slate-200"
+                  className="rounded-lg bg-[#9bfeff]/25 px-3 py-1.5 text-xs font-medium text-[var(--ink)]"
                 >
                   {s.name} ({s.severity}, {s.duration})
                 </span>
               ))}
             </div>
             {assessment.initial_symptoms?.description && (
-              <p className="text-xs text-slate-400 italic mt-2">
+              <p className="text-xs text-[var(--ink-secondary)] italic mt-2">
                 &ldquo;{assessment.initial_symptoms.description}&rdquo;
               </p>
             )}
@@ -105,12 +105,12 @@ export default async function AssessmentDetailPage({
       {assessment.status === "requires_follow_up" && (
         <div className="space-y-6">
           {/* Summary Box */}
-          <div className="rounded-2xl border border-teal-500/30 bg-teal-500/5 p-6 space-y-2">
-            <div className="flex items-center gap-2 text-teal-300 text-xs font-bold uppercase tracking-wider">
+          <div className="rounded-2xl border border-[#9bfeff] bg-[#9bfeff]/25 p-6 space-y-2">
+            <div className="flex items-center gap-2 text-[var(--ink-secondary)] text-xs font-bold uppercase tracking-wider">
               <Sparkles className="h-4 w-4" />
               <span>Assessment In Progress &bull; Clarification Needed</span>
             </div>
-            <p className="text-sm text-slate-200 leading-relaxed">
+            <p className="text-sm text-[var(--ink)] leading-relaxed">
               The AI agent evaluated your initial symptoms. To provide a safe and helpful differential assessment, please answer the targeted questions below:
             </p>
           </div>
@@ -134,11 +134,11 @@ export default async function AssessmentDetailPage({
       {((assessment.status === "completed" && !assessment.result) ||
         assessment.status === "in_progress" ||
         assessment.status === "abandoned") && (
-        <div className="rounded-2xl border border-slate-800 bg-slate-900/60 p-6 md:p-8 space-y-4 text-center">
-          <h2 className="text-lg font-bold text-white">
+        <div className="rounded-2xl border border-[#9bfeff] bg-white/90 p-6 md:p-8 space-y-4 text-center">
+          <h2 className="text-lg font-bold text-[var(--ink)]">
             Assessment details unavailable
           </h2>
-          <p className="text-xs text-slate-400 max-w-md mx-auto leading-relaxed">
+          <p className="text-xs text-[var(--ink-secondary)] max-w-md mx-auto leading-relaxed">
             This assessment record does not contain a finalized evaluation result. You can start a new symptom assessment to receive structured guidance.
           </p>
           <Link href="/patient/assessment/new">

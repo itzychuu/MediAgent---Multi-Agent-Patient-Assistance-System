@@ -7,11 +7,11 @@ export const HEALTH_GUIDANCE_DISCLAIMER =
 export function GuidanceDisclaimer({ className = "" }: { className?: string }) {
   return (
     <div
-      className={`rounded-xl border border-amber-500/25 bg-amber-500/5 p-3.5 text-xs text-amber-200/90 flex items-start gap-2.5 ${className}`}
+      className={`rounded-xl border border-dashed border-[#9bfeff] bg-[#9bfeff]/20 p-3.5 text-xs text-[var(--ink)]/90 flex items-start gap-2.5 ${className}`}
     >
-      <Info className="h-4 w-4 shrink-0 text-amber-400 mt-0.5" />
+      <Info className="h-4 w-4 shrink-0 text-[var(--ink)] mt-0.5" />
       <p className="leading-relaxed">
-        <strong className="text-amber-300 font-semibold">
+        <strong className="text-[var(--ink)] font-semibold">
           Medical Disclaimer:{" "}
         </strong>
         {HEALTH_GUIDANCE_DISCLAIMER}

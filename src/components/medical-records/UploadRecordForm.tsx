@@ -106,30 +106,30 @@ export function UploadRecordForm() {
   return (
     <form onSubmit={handleSubmit} className="space-y-6">
       {error && (
-        <div className="flex items-start gap-2.5 rounded-xl border border-rose-500/30 bg-rose-500/10 p-4 text-xs text-rose-300">
-          <AlertCircle className="h-4 w-4 shrink-0 text-rose-400 mt-0.5" />
+        <div className="flex items-start gap-2.5 rounded-xl border border-[var(--ink)]/60 bg-[#9bfeff]/25 p-4 text-xs text-[var(--ink)]">
+          <AlertCircle className="h-4 w-4 shrink-0 text-[var(--ink)] mt-0.5" />
           <p className="leading-relaxed">{error}</p>
         </div>
       )}
 
       {success && (
-        <div className="flex items-center gap-2.5 rounded-xl border border-emerald-500/30 bg-emerald-500/10 p-4 text-xs text-emerald-300">
-          <CheckCircle2 className="h-4 w-4 shrink-0 text-emerald-400" />
+        <div className="flex items-center gap-2.5 rounded-xl border border-[#9bfeff] bg-[#9bfeff]/35 p-4 text-xs text-[var(--ink)]">
+          <CheckCircle2 className="h-4 w-4 shrink-0 text-[var(--ink)]" />
           <span>{success}</span>
         </div>
       )}
 
       {/* File Drop/Picker */}
       <div className="space-y-2">
-        <label className="block text-xs font-semibold uppercase tracking-wider text-slate-300">
+        <label className="block text-xs font-semibold uppercase tracking-wider text-[var(--ink)]">
           Medical Document (PDF, JPG, JPEG, PNG — max 10 MB)
         </label>
-        <label className="flex flex-col items-center justify-center rounded-2xl border-2 border-dashed border-slate-700 bg-slate-950/60 p-6 text-center cursor-pointer hover:border-teal-500/60 transition">
-          <FileUp className="h-8 w-8 text-teal-400 mb-2" />
-          <span className="text-sm font-medium text-slate-200">
+        <label className="flex flex-col items-center justify-center rounded-2xl border-2 border-dashed border-[#9bfeff] bg-[#ffffff] p-6 text-center cursor-pointer hover:border-[#9bfeff] transition">
+          <FileUp className="h-8 w-8 text-[var(--ink-secondary)] mb-2" />
+          <span className="text-sm font-medium text-[var(--ink)]">
             {file ? file.name : "Click to choose a file from your device"}
           </span>
-          <span className="text-xs text-slate-400 mt-1">
+          <span className="text-xs text-[var(--ink-secondary)] mt-1">
             {file
               ? `${formatFileSize(file.size)} • ${file.type}`
               : "Files are stored privately with patient-only RLS and signed access URLs."}
@@ -193,7 +193,7 @@ export function UploadRecordForm() {
       </div>
 
       <div className="space-y-1.5">
-        <label className="block text-xs font-semibold uppercase tracking-wider text-slate-300">
+        <label className="block text-xs font-semibold uppercase tracking-wider text-[var(--ink)]">
           Description (Optional)
         </label>
         <textarea
@@ -203,12 +203,12 @@ export function UploadRecordForm() {
           onChange={(e) => setDescription(e.target.value)}
           disabled={uploading}
           placeholder="Brief context about this document..."
-          className="w-full rounded-lg border border-slate-700/80 bg-slate-900/90 px-3.5 py-2.5 text-sm text-slate-100 placeholder:text-slate-500 focus:outline-none focus:ring-2 focus:ring-teal-500"
+          className="w-full rounded-lg border border-[#9bfeff] bg-white/90 px-3.5 py-2.5 text-sm text-[var(--ink)] placeholder:text-[var(--ink-secondary)] focus:outline-none focus:ring-2 focus:ring-[var(--ink-secondary)]"
         />
       </div>
 
       <div className="space-y-1.5">
-        <label className="block text-xs font-semibold uppercase tracking-wider text-slate-300">
+        <label className="block text-xs font-semibold uppercase tracking-wider text-[var(--ink)]">
           Personal Notes (Optional)
         </label>
         <textarea
@@ -218,26 +218,26 @@ export function UploadRecordForm() {
           onChange={(e) => setNotes(e.target.value)}
           disabled={uploading}
           placeholder="Any personal reminder or follow-up note..."
-          className="w-full rounded-lg border border-slate-700/80 bg-slate-900/90 px-3.5 py-2.5 text-sm text-slate-100 placeholder:text-slate-500 focus:outline-none focus:ring-2 focus:ring-teal-500"
+          className="w-full rounded-lg border border-[#9bfeff] bg-white/90 px-3.5 py-2.5 text-sm text-[var(--ink)] placeholder:text-[var(--ink-secondary)] focus:outline-none focus:ring-2 focus:ring-[var(--ink-secondary)]"
         />
       </div>
 
       {uploading && (
         <div className="space-y-1.5">
-          <div className="flex justify-between text-xs text-slate-400">
+          <div className="flex justify-between text-xs text-[var(--ink-secondary)]">
             <span>Validating and uploading securely...</span>
             <span>{progress}%</span>
           </div>
-          <div className="h-2 w-full rounded-full bg-slate-800 overflow-hidden">
+          <div className="h-2 w-full rounded-full bg-[#9bfeff]/25 overflow-hidden">
             <div
-              className="h-full bg-teal-500 transition-all duration-200"
+              className="h-full bg-[#9bfeff] transition-all duration-200"
               style={{ width: `${progress}%` }}
             />
           </div>
         </div>
       )}
 
-      <div className="flex justify-end pt-2 border-t border-slate-800">
+      <div className="flex justify-end pt-2 border-t border-[#9bfeff]">
         <Button type="submit" variant="primary" size="lg" isLoading={uploading}>
           <Upload className="h-4 w-4" />
           <span>Upload Medical Record</span>

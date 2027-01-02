@@ -51,7 +51,7 @@ function FormattedMessageText({ text }: { text: string }) {
     return parts.map((part, idx) => {
       if (part.startsWith("**") && part.endsWith("**") && part.length > 4) {
         return (
-          <strong key={`${lineKey}-b-${idx}`} className="font-semibold text-white">
+          <strong key={`${lineKey}-b-${idx}`} className="font-semibold text-[var(--ink)]">
             {part.slice(2, -2)}
           </strong>
         );
@@ -66,7 +66,7 @@ function FormattedMessageText({ text }: { text: string }) {
       {blocks.map((block, bIdx) => {
         const lines = block.split("\n").filter((l) => l.trim().length > 0);
         const allBullets =
-          lines.length > 0 && lines.every((l) => /^[-*•]\s+/.test(l.trim()));
+          lines.length > 0 && lines.every((l) => /^[-*â€¢]\s+/.test(l.trim()));
 
         if (allBullets) {
           return (
@@ -74,7 +74,7 @@ function FormattedMessageText({ text }: { text: string }) {
               {lines.map((line, lIdx) => (
                 <li key={`li-${bIdx}-${lIdx}`}>
                   {renderInlineBold(
-                    line.trim().replace(/^[-*•]\s+/, ""),
+                    line.trim().replace(/^[-*â€¢]\s+/, ""),
                     `${bIdx}-${lIdx}`
                   )}
                 </li>
@@ -101,24 +101,24 @@ function FormattedMessageText({ text }: { text: string }) {
 function getSafetyBanner(level: GuidanceSafetyLevel) {
   if (level === "emergency") {
     return {
-      wrapper: "border-rose-500/70 bg-rose-950/50 text-rose-100",
-      badge: "bg-rose-500 text-slate-950",
+      wrapper: "border-[var(--ink)]/60 bg-[#9bfeff]/25 text-[var(--ink)]",
+      badge: "bg-[var(--ink)] text-[#9bfeff]",
       label: "Emergency Safety Alert",
       icon: ShieldAlert,
     };
   }
   if (level === "urgent") {
     return {
-      wrapper: "border-amber-500/50 bg-amber-950/30 text-amber-100",
-      badge: "bg-amber-500/20 text-amber-300 border border-amber-500/40",
+      wrapper: "border-dashed border-[#9bfeff] bg-[#9bfeff]/20 text-[var(--ink)]",
+      badge: "bg-[#9bfeff]/20 text-[var(--ink)] border border-dashed border-[#9bfeff]",
       label: "Urgent Safety Notice",
       icon: AlertTriangle,
     };
   }
   if (level === "caution") {
     return {
-      wrapper: "border-indigo-500/40 bg-indigo-950/25 text-slate-100",
-      badge: "bg-indigo-500/15 text-indigo-300 border border-indigo-500/30",
+      wrapper: "border-[#9bfeff] bg-[#9bfeff]/20 text-[var(--ink)]",
+      badge: "bg-[#9bfeff]/20 text-[var(--ink)] border border-[#9bfeff]",
       label: "Safety Reminder",
       icon: AlertTriangle,
     };
@@ -284,12 +284,12 @@ export function GuidanceChatClient({
   return (
     <div className="space-y-4">
       {/* Conversation Sub-header */}
-      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 rounded-2xl border border-slate-800 bg-slate-900/60 p-4">
+      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 rounded-2xl border border-[#9bfeff] bg-white/90 p-4">
         <div className="min-w-0">
-          <h2 className="text-base sm:text-lg font-bold text-white truncate">
+          <h2 className="text-base sm:text-lg font-bold text-[var(--ink)] truncate">
             {title}
           </h2>
-          <p className="text-[11px] text-slate-400">
+          <p className="text-[11px] text-[var(--ink-secondary)]">
             Started {new Date(initialConversation.created_at).toLocaleString()}
           </p>
         </div>
@@ -301,7 +301,7 @@ export function GuidanceChatClient({
               variant="outline"
               size="sm"
               onClick={() => setConfirmDelete(true)}
-              className="text-rose-300 border-rose-500/30 hover:bg-rose-500/10"
+              className="text-[var(--ink)] border-[var(--ink)]/60 hover:bg-[#9bfeff]/25"
             >
               <Trash2 className="h-3.5 w-3.5" />
               <span>Delete</span>
@@ -333,11 +333,11 @@ export function GuidanceChatClient({
 
       {/* Linked Assessment Context Banner */}
       {linkedAssessment && (
-        <div className="rounded-xl border border-teal-500/30 bg-teal-500/5 p-3.5 flex flex-col sm:flex-row sm:items-center justify-between gap-2 text-xs">
-          <div className="flex items-start gap-2.5 text-slate-200">
-            <Stethoscope className="h-4 w-4 text-teal-400 shrink-0 mt-0.5" />
+        <div className="rounded-xl border border-[#9bfeff] bg-[#9bfeff]/25 p-3.5 flex flex-col sm:flex-row sm:items-center justify-between gap-2 text-xs">
+          <div className="flex items-start gap-2.5 text-[var(--ink)]">
+            <Stethoscope className="h-4 w-4 text-[var(--ink-secondary)] shrink-0 mt-0.5" />
             <div>
-              <span className="font-semibold text-teal-300">
+              <span className="font-semibold text-[var(--ink-secondary)]">
                 Linked Preliminary Assessment (not a confirmed diagnosis):{" "}
               </span>
               <span>{linkedAssessment.title}</span>
@@ -345,7 +345,7 @@ export function GuidanceChatClient({
           </div>
           <Link
             href={`/patient/assessment/${linkedAssessment.id}`}
-            className="text-teal-400 hover:text-teal-300 underline underline-offset-4 shrink-0 font-medium"
+            className="text-[var(--ink-secondary)] hover:text-[var(--ink-secondary)] underline underline-offset-4 shrink-0 font-medium"
           >
             View assessment
           </Link>
@@ -354,13 +354,13 @@ export function GuidanceChatClient({
 
       {/* Memory suggestion review notice */}
       {suggestionNotice && (
-        <div className="rounded-xl border border-indigo-500/30 bg-indigo-500/10 p-3 flex flex-wrap items-center justify-between gap-2 text-xs text-indigo-200">
+        <div className="rounded-xl border border-[#9bfeff] bg-[#9bfeff]/20 p-3 flex flex-wrap items-center justify-between gap-2 text-xs text-[var(--ink)]">
           <span>
             A new memory suggestion was saved for your review (not active until approved).
           </span>
           <Link
             href="/patient/privacy"
-            className="font-semibold text-indigo-300 underline underline-offset-4 hover:text-white"
+            className="font-semibold text-[var(--ink)] underline underline-offset-4 hover:text-[var(--ink)]"
           >
             Review on AI Privacy &amp; Memory
           </Link>
@@ -369,11 +369,11 @@ export function GuidanceChatClient({
 
       {/* Optional explicitly authorized medical-record metadata selector */}
       {medicalContextEnabled && selectableRecords.length > 0 && (
-        <div className="rounded-xl border border-slate-800 bg-slate-900/50 p-3 text-xs space-y-2">
+        <div className="rounded-xl border border-[#9bfeff] bg-white/90 p-3 text-xs space-y-2">
           <button
             type="button"
             onClick={() => setShowRecordPicker((v) => !v)}
-            className="font-semibold text-teal-300 hover:text-teal-200 cursor-pointer flex items-center gap-1.5"
+            className="font-semibold text-[var(--ink-secondary)] hover:text-[var(--ink-secondary)] cursor-pointer flex items-center gap-1.5"
           >
             <Stethoscope className="h-3.5 w-3.5" />
             <span>
@@ -382,8 +382,8 @@ export function GuidanceChatClient({
             </span>
           </button>
           {showRecordPicker && (
-            <div className="space-y-2 pt-2 border-t border-slate-800">
-              <p className="text-[11px] text-slate-400">
+            <div className="space-y-2 pt-2 border-t border-[#9bfeff]">
+              <p className="text-[11px] text-[var(--ink-secondary)]">
                 Only selected record metadata (title, category, date, hospital, doctor) is shared with this AI request. Uploaded PDF/image files are NOT read or attached.
               </p>
               <div className="flex flex-wrap gap-2">
@@ -394,8 +394,8 @@ export function GuidanceChatClient({
                       key={r.id}
                       className={`inline-flex items-center gap-1.5 rounded-lg border px-2.5 py-1 cursor-pointer ${
                         checked
-                          ? "border-teal-500/60 bg-teal-500/15 text-teal-200"
-                          : "border-slate-700 bg-slate-950/60 text-slate-300"
+                          ? "border-[#9bfeff] bg-[#9bfeff]/25 text-[var(--ink-secondary)]"
+                          : "border-[#9bfeff] bg-[#ffffff] text-[var(--ink)]"
                       }`}
                     >
                       <input
@@ -413,7 +413,7 @@ export function GuidanceChatClient({
                 })}
               </div>
               {selectedRecordIds.length > 0 && (
-                <label className="flex items-center gap-2 text-[11px] text-amber-200 cursor-pointer">
+                <label className="flex items-center gap-2 text-[11px] text-[var(--ink)] cursor-pointer">
                   <input
                     type="checkbox"
                     checked={confirmRecordContext}
@@ -433,9 +433,9 @@ export function GuidanceChatClient({
       {configError && <ConfigAlert message={configError} />}
 
       {error && (
-        <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 rounded-xl border border-rose-500/30 bg-rose-500/10 p-3.5 text-xs text-rose-300">
+        <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 rounded-xl border border-[var(--ink)]/60 bg-[#9bfeff]/25 p-3.5 text-xs text-[var(--ink)]">
           <div className="flex items-start gap-2">
-            <AlertTriangle className="h-4 w-4 shrink-0 text-rose-400 mt-0.5" />
+            <AlertTriangle className="h-4 w-4 shrink-0 text-[var(--ink)] mt-0.5" />
             <p className="leading-relaxed">{error}</p>
           </div>
           {failedDraft && (
@@ -455,18 +455,18 @@ export function GuidanceChatClient({
       )}
 
       {/* Scrollable Chat Transcript */}
-      <div className="rounded-2xl border border-slate-800 bg-slate-950/60 flex flex-col min-h-[420px] max-h-[62vh]">
+      <div className="rounded-2xl border border-[#9bfeff] bg-[#ffffff] flex flex-col min-h-[420px] max-h-[62vh]">
         <div className="flex-1 overflow-y-auto p-4 sm:p-6 space-y-4">
           {messages.length === 0 && !isSending && (
             <div className="h-full flex flex-col items-center justify-center text-center py-8 space-y-4">
-              <div className="flex h-12 w-12 items-center justify-center rounded-2xl bg-indigo-500/10 border border-indigo-500/30 text-indigo-400">
+              <div className="flex h-12 w-12 items-center justify-center rounded-2xl bg-[#9bfeff]/20 border border-[#9bfeff] text-[var(--ink)]">
                 <Bot className="h-6 w-6" />
               </div>
               <div className="space-y-1 max-w-md">
-                <h3 className="text-sm font-semibold text-white">
+                <h3 className="text-sm font-semibold text-[var(--ink)]">
                   Ask a general health question
                 </h3>
-                <p className="text-xs text-slate-400 leading-relaxed">
+                <p className="text-xs text-[var(--ink-secondary)] leading-relaxed">
                   I can help explain conditions, medical terms, preventive habits, wellness tips, and general medication facts.
                 </p>
               </div>
@@ -476,7 +476,7 @@ export function GuidanceChatClient({
                     key={q}
                     type="button"
                     onClick={() => void sendMessage(q)}
-                    className="rounded-full border border-slate-800 bg-slate-900/80 px-3 py-1.5 text-[11px] text-slate-300 hover:border-teal-500/50 hover:text-white transition cursor-pointer"
+                    className="rounded-full border border-[#9bfeff] bg-white/90 px-3 py-1.5 text-[11px] text-[var(--ink)] hover:border-[#9bfeff] hover:text-[var(--ink)] transition cursor-pointer"
                   >
                     {q}
                   </button>
@@ -499,8 +499,8 @@ export function GuidanceChatClient({
                   <div
                     className={`flex h-8 w-8 shrink-0 items-center justify-center rounded-xl border ${
                       msg.safety_level === "emergency"
-                        ? "bg-rose-500/20 border-rose-500/50 text-rose-400"
-                        : "bg-indigo-500/15 border-indigo-500/30 text-indigo-400"
+                        ? "bg-[#9bfeff]/25 border-[var(--ink)]/60 text-[var(--ink)]"
+                        : "bg-[#9bfeff]/20 border-[#9bfeff] text-[var(--ink)]"
                     }`}
                   >
                     <Bot className="h-4 w-4" />
@@ -510,16 +510,16 @@ export function GuidanceChatClient({
                 <div
                   className={`max-w-[85%] sm:max-w-[78%] rounded-2xl border p-3.5 sm:p-4 space-y-2 ${
                     isUser
-                      ? "bg-teal-500/15 border-teal-500/30 text-slate-100"
+                      ? "bg-[#9bfeff]/25 border-[#9bfeff] text-[var(--ink)]"
                       : banner
                       ? banner.wrapper
-                      : "bg-slate-900/80 border-slate-800 text-slate-200"
+                      : "bg-white/90 border-[#9bfeff] text-[var(--ink)]"
                   }`}
                 >
                   <div className="flex flex-wrap items-center justify-between gap-2 text-[10px]">
                     <span
                       className={`font-semibold uppercase tracking-wider ${
-                        isUser ? "text-teal-300" : "text-slate-400"
+                        isUser ? "text-[var(--ink-secondary)]" : "text-[var(--ink-secondary)]"
                       }`}
                     >
                       {isUser ? "You" : "AI Health Guidance"}
@@ -536,7 +536,7 @@ export function GuidanceChatClient({
 
                   <FormattedMessageText text={msg.content} />
 
-                  <div className="text-[10px] text-slate-500 text-right">
+                  <div className="text-[10px] text-[var(--ink-secondary)] text-right">
                     {new Date(msg.created_at).toLocaleTimeString([], {
                       hour: "2-digit",
                       minute: "2-digit",
@@ -545,7 +545,7 @@ export function GuidanceChatClient({
                 </div>
 
                 {isUser && (
-                  <div className="flex h-8 w-8 shrink-0 items-center justify-center rounded-xl bg-teal-500/15 border border-teal-500/30 text-teal-400">
+                  <div className="flex h-8 w-8 shrink-0 items-center justify-center rounded-xl bg-[#9bfeff]/25 border border-[#9bfeff] text-[var(--ink-secondary)]">
                     <User className="h-4 w-4" />
                   </div>
                 )}
@@ -555,10 +555,10 @@ export function GuidanceChatClient({
 
           {isSending && (
             <div className="flex gap-3 justify-start">
-              <div className="flex h-8 w-8 shrink-0 items-center justify-center rounded-xl bg-indigo-500/15 border border-indigo-500/30 text-indigo-400">
+              <div className="flex h-8 w-8 shrink-0 items-center justify-center rounded-xl bg-[#9bfeff]/20 border border-[#9bfeff] text-[var(--ink)]">
                 <Loader2 className="h-4 w-4 animate-spin" />
               </div>
-              <div className="rounded-2xl border border-slate-800 bg-slate-900/80 px-4 py-3 text-xs text-slate-400 flex items-center gap-2">
+              <div className="rounded-2xl border border-[#9bfeff] bg-white/90 px-4 py-3 text-xs text-[var(--ink-secondary)] flex items-center gap-2">
                 <span>Preparing educational health guidance...</span>
               </div>
             </div>
@@ -569,9 +569,9 @@ export function GuidanceChatClient({
 
         {/* Clickable Follow-up Suggestion Chips */}
         {followUpSuggestions.length > 0 && !isSending && (
-          <div className="border-t border-slate-800/80 px-4 py-2.5 flex flex-wrap items-center gap-2 bg-slate-900/40">
-            <span className="text-[10px] font-semibold uppercase tracking-wider text-slate-400 flex items-center gap-1">
-              <Sparkles className="h-3 w-3 text-teal-400" />
+          <div className="border-t border-[#9bfeff] px-4 py-2.5 flex flex-wrap items-center gap-2 bg-white/90">
+            <span className="text-[10px] font-semibold uppercase tracking-wider text-[var(--ink-secondary)] flex items-center gap-1">
+              <Sparkles className="h-3 w-3 text-[var(--ink-secondary)]" />
               Follow-ups:
             </span>
             {followUpSuggestions.map((chip) => (
@@ -579,7 +579,7 @@ export function GuidanceChatClient({
                 key={chip}
                 type="button"
                 onClick={() => void sendMessage(chip)}
-                className="rounded-full border border-slate-700 bg-slate-900 px-3 py-1 text-[11px] text-slate-300 hover:border-teal-500/50 hover:text-white transition cursor-pointer"
+                className="rounded-full border border-[#9bfeff] bg-white px-3 py-1 text-[11px] text-[var(--ink)] hover:border-[#9bfeff] hover:text-[var(--ink)] transition cursor-pointer"
               >
                 {chip}
               </button>
@@ -590,7 +590,7 @@ export function GuidanceChatClient({
         {/* Composer */}
         <form
           onSubmit={handleSubmit}
-          className="border-t border-slate-800 p-3 sm:p-4 bg-slate-900/70 rounded-b-2xl space-y-2"
+          className="border-t border-[#9bfeff] p-3 sm:p-4 bg-white/90 rounded-b-2xl space-y-2"
         >
           <div className="flex items-end gap-2">
             <textarea
@@ -601,7 +601,7 @@ export function GuidanceChatClient({
               onKeyDown={handleKeyDown}
               disabled={isSending}
               placeholder="Ask a general health, symptom, wellness, or medication question... (Enter to send, Shift+Enter for new line)"
-              className="flex-1 resize-none rounded-xl border border-slate-700/80 bg-slate-950/90 px-3.5 py-2.5 text-xs sm:text-sm text-slate-100 placeholder:text-slate-500 focus:outline-none focus:ring-2 focus:ring-teal-500 disabled:opacity-60"
+              className="flex-1 resize-none rounded-xl border border-[#9bfeff] bg-[#ffffff] px-3.5 py-2.5 text-xs sm:text-sm text-[var(--ink)] placeholder:text-[var(--ink-secondary)] focus:outline-none focus:ring-2 focus:ring-[var(--ink-secondary)] disabled:opacity-60"
             />
             <Button
               type="submit"
@@ -617,7 +617,7 @@ export function GuidanceChatClient({
             </Button>
           </div>
 
-          <div className="flex items-center justify-between text-[10px] text-slate-500 px-1">
+          <div className="flex items-center justify-between text-[10px] text-[var(--ink-secondary)] px-1">
             <span>Informational only &bull; Not a medical diagnosis or prescription</span>
             <span>
               {input.length} / {MAX_MESSAGE_LENGTH}

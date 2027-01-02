@@ -6,7 +6,6 @@ import { getRecordCategoryLabel } from "@/types/medical-records";
 import { MedicalRecordsListClient } from "@/components/medical-records/MedicalRecordsListClient";
 import { Button } from "@/components/ui/Button";
 import {
-  FileText,
   Upload,
   AlertTriangle,
   ShieldCheck,
@@ -56,17 +55,13 @@ export default async function MedicalRecordsPage({
 
   return (
     <div className="space-y-8">
-      <div className="flex flex-col md:flex-row md:items-center justify-between gap-4 border-b border-slate-800/80 pb-6">
+      <div className="flex flex-col md:flex-row md:items-center justify-between gap-4 border-b border-[#9bfeff] pb-6">
         <div>
-          <div className="inline-flex items-center gap-2 rounded-full border border-emerald-500/30 bg-emerald-500/10 px-3 py-1 text-xs font-semibold text-emerald-300 mb-2">
-            <FileText className="h-3.5 w-3.5" />
-            Medical Records &bull; Phase 4
-          </div>
-          <h1 className="text-2xl sm:text-3xl font-bold tracking-tight text-white">
-            My Medical Records
+          <h1 className="text-2xl sm:text-3xl font-bold tracking-tight text-[var(--ink)]">
+            Medical Records
           </h1>
-          <p className="text-sm text-slate-400 mt-1 max-w-2xl">
-            Store prescriptions, lab results, imaging, and certificates privately. Share individual records with doctors or hospitals only with your explicit consent.
+          <p className="text-sm text-[var(--ink-secondary)] mt-1 max-w-2xl">
+            Keep your prescriptions, lab results, and reports private. Share only what you choose.
           </p>
         </div>
 
@@ -80,31 +75,31 @@ export default async function MedicalRecordsPage({
 
       {/* Summary Cards */}
       <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
-        <div className="rounded-2xl border border-slate-800 bg-slate-900/60 p-5 space-y-1">
-          <div className="text-xs font-semibold uppercase tracking-wider text-teal-400 flex items-center gap-1.5">
+        <div className="rounded-2xl border border-[#9bfeff] bg-white/90 p-5 space-y-1">
+          <div className="text-xs font-semibold uppercase tracking-wider text-[var(--ink-secondary)] flex items-center gap-1.5">
             <FolderOpen className="h-4 w-4" />
             Total Records
           </div>
-          <div className="text-2xl font-bold text-white">{totalAll}</div>
-          <p className="text-xs text-slate-400">
+          <div className="text-2xl font-bold text-[var(--ink)]">{totalAll}</div>
+          <p className="text-xs text-[var(--ink-secondary)]">
             {payload?.recentRecord
               ? `Latest: ${payload.recentRecord.title}`
               : "No uploads yet"}
           </p>
         </div>
 
-        <div className="rounded-2xl border border-slate-800 bg-slate-900/60 p-5 space-y-2">
-          <div className="text-xs font-semibold uppercase tracking-wider text-indigo-400">
+        <div className="rounded-2xl border border-[#9bfeff] bg-white/90 p-5 space-y-2">
+          <div className="text-xs font-semibold uppercase tracking-wider text-[var(--ink)]">
             Categories Stored
           </div>
           {topCategories.length === 0 ? (
-            <p className="text-xs text-slate-500">No categories yet.</p>
+            <p className="text-xs text-[var(--ink-secondary)]">No categories yet.</p>
           ) : (
             <div className="flex flex-wrap gap-1.5">
               {topCategories.map(([cat, count]) => (
                 <span
                   key={cat}
-                  className="rounded-md bg-slate-800 px-2 py-0.5 text-[11px] text-slate-200"
+                  className="rounded-md bg-[#9bfeff]/25 px-2 py-0.5 text-[11px] text-[var(--ink)]"
                 >
                   {getRecordCategoryLabel(cat)}: {count}
                 </span>
@@ -113,25 +108,25 @@ export default async function MedicalRecordsPage({
           )}
         </div>
 
-        <div className="rounded-2xl border border-slate-800 bg-slate-900/60 p-5 space-y-1">
-          <div className="text-xs font-semibold uppercase tracking-wider text-emerald-400 flex items-center gap-1.5">
+        <div className="rounded-2xl border border-[#9bfeff] bg-white/90 p-5 space-y-1">
+          <div className="text-xs font-semibold uppercase tracking-wider text-[var(--ink)] flex items-center gap-1.5">
             <ShieldCheck className="h-4 w-4" />
             Private Storage
           </div>
-          <p className="text-xs text-slate-300 leading-relaxed">
+          <p className="text-xs text-[var(--ink)] leading-relaxed">
             Documents are stored in a private bucket under RLS. Downloads use 2-minute signed URLs with no public links.
           </p>
         </div>
       </div>
 
       {!res.success && (
-        <div className="rounded-2xl border border-rose-500/40 bg-rose-500/10 p-5 flex items-start gap-3 text-xs text-rose-200">
-          <AlertTriangle className="h-5 w-5 shrink-0 text-rose-400 mt-0.5" />
+        <div className="rounded-2xl border border-[var(--ink)]/60 bg-[#9bfeff]/25 p-5 flex items-start gap-3 text-xs text-[var(--ink)]">
+          <AlertTriangle className="h-5 w-5 shrink-0 text-[var(--ink)] mt-0.5" />
           <div className="space-y-1">
-            <p className="font-semibold text-white">
+            <p className="font-semibold text-[var(--ink)]">
               Unable to load medical records
             </p>
-            <p className="leading-relaxed text-rose-200/90">
+            <p className="leading-relaxed text-[var(--ink)]/90">
               {res.error || "Database error occurred."}
             </p>
           </div>

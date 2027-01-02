@@ -57,21 +57,21 @@ export function GuidanceDashboardClient({
   return (
     <div className="space-y-6">
       {error && (
-        <div className="flex items-start gap-2.5 rounded-xl border border-rose-500/30 bg-rose-500/10 p-4 text-xs text-rose-300">
-          <AlertCircle className="h-4 w-4 shrink-0 text-rose-400 mt-0.5" />
+        <div className="flex items-start gap-2.5 rounded-xl border border-[var(--ink)]/60 bg-[#9bfeff]/25 p-4 text-xs text-[var(--ink)]">
+          <AlertCircle className="h-4 w-4 shrink-0 text-[var(--ink)] mt-0.5" />
           <p className="leading-relaxed">{error}</p>
         </div>
       )}
 
       {/* New Conversation Launcher Card */}
-      <div className="rounded-2xl border border-indigo-500/30 bg-indigo-500/5 p-5 sm:p-6 space-y-4">
+      <div className="rounded-2xl border border-[#9bfeff] bg-[#9bfeff]/20 p-5 sm:p-6 space-y-4">
         <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
           <div className="space-y-1">
-            <h2 className="text-base font-bold text-white flex items-center gap-2">
-              <MessageSquarePlus className="h-5 w-5 text-indigo-400" />
+            <h2 className="text-base font-bold text-[var(--ink)] flex items-center gap-2">
+              <MessageSquarePlus className="h-5 w-5 text-[var(--ink)]" />
               <span>Start a New Health Guidance Conversation</span>
             </h2>
-            <p className="text-xs text-slate-300 leading-relaxed max-w-xl">
+            <p className="text-xs text-[var(--ink)] leading-relaxed max-w-xl">
               Ask about common conditions, medical terms, preventive care, healthy habits, or general medication education.
             </p>
           </div>
@@ -82,7 +82,7 @@ export function GuidanceDashboardClient({
             size="md"
             isLoading={isPending}
             onClick={() => startConversation()}
-            className="w-full sm:w-auto shadow-lg shadow-teal-500/15"
+            className="w-full sm:w-auto shadow-lg shadow-[#9bfeff]/50"
           >
             <PlusCircle className="h-4 w-4" />
             <span>New Conversation</span>
@@ -91,12 +91,12 @@ export function GuidanceDashboardClient({
 
         {/* Optional explicitly linked completed disease assessment */}
         {linkableAssessments.length > 0 && (
-          <div className="pt-3 border-t border-slate-800/80 flex flex-col sm:flex-row sm:items-center gap-3">
+          <div className="pt-3 border-t border-[#9bfeff] flex flex-col sm:flex-row sm:items-center gap-3">
             <label
               htmlFor="linked-assessment-select"
-              className="text-xs font-medium text-slate-300 flex items-center gap-1.5 shrink-0"
+              className="text-xs font-medium text-[var(--ink)] flex items-center gap-1.5 shrink-0"
             >
-              <Stethoscope className="h-3.5 w-3.5 text-teal-400" />
+              <Stethoscope className="h-3.5 w-3.5 text-[var(--ink-secondary)]" />
               <span>Optional: Link a completed assessment</span>
             </label>
             <select
@@ -104,7 +104,7 @@ export function GuidanceDashboardClient({
               value={selectedAssessmentId}
               onChange={(e) => setSelectedAssessmentId(e.target.value)}
               disabled={isPending}
-              className="w-full sm:max-w-sm rounded-lg border border-slate-700/80 bg-slate-900/90 px-3 py-2 text-xs text-slate-200 focus:outline-none focus:ring-2 focus:ring-teal-500"
+              className="w-full sm:max-w-sm rounded-lg border border-[#9bfeff] bg-white/90 px-3 py-2 text-xs text-[var(--ink)] focus:outline-none focus:ring-2 focus:ring-[var(--ink-secondary)]"
             >
               <option value="">None (general health guidance only)</option>
               {linkableAssessments.map((a) => (
@@ -119,8 +119,8 @@ export function GuidanceDashboardClient({
 
       {/* Suggested Starter Questions */}
       <div className="space-y-3">
-        <div className="flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-slate-400">
-          <Sparkles className="h-3.5 w-3.5 text-teal-400" />
+        <div className="flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-[var(--ink-secondary)]">
+          <Sparkles className="h-3.5 w-3.5 text-[var(--ink-secondary)]" />
           <span>Suggested Informational Questions</span>
         </div>
 
@@ -131,7 +131,7 @@ export function GuidanceDashboardClient({
               type="button"
               disabled={isPending}
               onClick={() => startConversation(question)}
-              className="rounded-xl border border-slate-800 bg-slate-900/60 p-3.5 text-left text-xs text-slate-200 hover:border-teal-500/50 hover:bg-slate-800/70 hover:text-white transition cursor-pointer disabled:opacity-50 leading-relaxed"
+              className="rounded-xl border border-[#9bfeff] bg-white/90 p-3.5 text-left text-xs text-[var(--ink)] hover:border-[#9bfeff] hover:bg-[#9bfeff]/25 hover:text-[var(--ink)] transition cursor-pointer disabled:opacity-50 leading-relaxed"
             >
               {question}
             </button>

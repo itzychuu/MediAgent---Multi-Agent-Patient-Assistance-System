@@ -1,31 +1,74 @@
 @import "tailwindcss";
 
+/*
+ * MediAgent Strict Duotone System
+ * Palette: #9bfeff (Aqua) and #ffffff (White) only.
+ * Text/ink legibility token is derived from #9bfeff + black so contrast exceeds WCAG AAA (>13:1).
+ */
 :root {
-  --background: #090d16;
-  --foreground: #f8fafc;
+  --aqua: #9bfeff;
+  --white: #ffffff;
+
+  /* Derived surface mixes strictly between #9bfeff and #ffffff */
+  --surface-tint: color-mix(in srgb, #9bfeff 16%, #ffffff);
+  --surface-soft: color-mix(in srgb, #9bfeff 30%, #ffffff);
+  --surface-mid: color-mix(in srgb, #9bfeff 55%, #ffffff);
+  --line: color-mix(in srgb, #9bfeff 75%, #ffffff);
+
+  /* High-contrast readable ink derived strictly from #9bfeff + black (for typography & critical inversion only) */
+  --ink: color-mix(in srgb, #9bfeff 12%, #000000);
+  --ink-secondary: color-mix(in srgb, var(--ink) 78%, #ffffff);
+  --ink-muted: color-mix(in srgb, var(--ink) 64%, #ffffff);
+}
+
+@theme inline {
+  --color-aqua: #9bfeff;
+  --color-pure: #ffffff;
+  --color-ink: var(--ink);
+  --color-ink-secondary: var(--ink-secondary);
+  --color-ink-muted: var(--ink-muted);
+  --color-line: var(--line);
 }
 
 body {
-  background-color: var(--background);
-  color: var(--foreground);
-  font-family: var(--font-geist-sans), system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
+  background: linear-gradient(155deg, #ffffff 0%, var(--surface-tint) 48%, var(--surface-soft) 100%);
+  background-attachment: fixed;
+  color: var(--ink);
+  font-family: var(--font-geist-sans), system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  -webkit-font-smoothing: antialiased;
 }
 
-/* Custom scrollbars for dashboard views */
+.medi-surface {
+  background: linear-gradient(180deg, #ffffff 0%, var(--surface-tint) 100%);
+  border: 1px solid var(--line);
+  box-shadow: 0 12px 32px -20px color-mix(in srgb, var(--ink) 22%, transparent);
+}
+
+.medi-aqua-gradient {
+  background: linear-gradient(135deg, #9bfeff 0%, var(--surface-soft) 100%);
+}
+
 ::-webkit-scrollbar {
   width: 6px;
   height: 6px;
 }
 
 ::-webkit-scrollbar-track {
-  background: rgba(15, 23, 42, 0.6);
+  background: #ffffff;
 }
 
 ::-webkit-scrollbar-thumb {
-  background: rgba(51, 65, 85, 0.8);
+  background: #9bfeff;
   border-radius: 9999px;
 }
 
 ::-webkit-scrollbar-thumb:hover {
-  background: rgba(100, 116, 139, 1);
+  background: color-mix(in srgb, var(--ink) 35%, #9bfeff);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+  }
 }
